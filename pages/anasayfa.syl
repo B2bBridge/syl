@@ -1,0 +1,102 @@
+SITE_ADI SYL Programlama Dili
+TEMA syl
+ICON ⚡
+DILLER tr, en, de, fr, ar, ja
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl
+DEG SURUMU = 2.655
+
+NAV_ITEM Playground | #playground
+NAV_ITEM Özellikler | #ozellikler
+NAV_ITEM Kurulum | #kurulum
+NAV_ITEM Ekosistem | #ekosistem
+
+BOLUM_BASI hero
+
+BASLIK SYL — İki Dilli Programlama Dili
+
+# TR blok
+LANG_BASLA tr
+METIN Türkçe ve İngilizce komutlarla kod yazın. TANIMLA veya LET, YAZDIR veya PRINT — siz seçin.
+METIN Motor saf Python. Sıfır harici bağımlılık. MIT lisansı.
+LANG_BITIS
+
+# EN blok
+LANG_BASLA en
+METIN Code in Turkish and English. TANIMLA or LET, YAZDIR or PRINT — your choice.
+METIN Pure Python engine. Zero external dependencies. MIT license.
+LANG_BITIS
+
+STAT_GRID_BASI
+STAT 2.655 | Motor Versiyonu
+STAT 3.11+ | Python
+STAT 5 | Modül
+STAT MIT | Lisans
+STAT_GRID_SONU
+
+DUGME ▶ Playground | #playground | primary
+DUGME ⌨ GitHub | https://github.com/mustafa-soylu-full-stack-developer/syl | ghost
+PWA_YUKLE Cihazına Yükle
+
+BOLUM_SONU
+
+BOLUM_BASI playground
+ALT_BASLIK ▶ Canlı Playground
+
+METIN Tarayıcıda gerçek çalışan SYL yorumlayıcısı. Sunucu gerekmez.
+
+KOD # Türkçe ile yaz
+TANIMLA mesaj <- "Merhaba, Dünya!";
+YAZDIR(mesaj);
+
+KOD # Aynı program İngilizce
+LET msg <- "Hello, World!";
+PRINT(msg);
+
+BOLUM_SONU
+
+BOLUM_BASI ozellikler
+ALT_BASLIK Özellikler / Features
+
+KART_GRID_BASI
+KART İki Dilli Çekirdek | TANIMLA/LET, YAZDIR/PRINT, EGER/IF — ikisi de çalışır | 🌐
+KART Sıfır Bağımlılık | Sadece Python standart kütüphanesi | 📦
+KART SylAmbar | JSON belge veritabanı dahil | 🗄
+KART SylSir | AES-256-GCM + RSA-4096 şifreleme | 🛡
+KART SylDamga | QR kod + Orhun + steganografi | 🔳
+KART Açık Kaynak | MIT lisansı, katkıya açık | 🔓
+KART_GRID_SONU
+
+BOLUM_SONU
+
+BOLUM_BASI kurulum
+ALT_BASLIK Kurulum / Installation
+
+BOLUM 1. Depoyu Klonla
+KOD git clone https://github.com/mustafa-soylu-full-stack-developer/syl.git
+cd syl
+
+BOLUM 2. Bağımlılıkları Kur
+KOD pip install -r requirements.txt
+
+BOLUM 3. Çalıştır
+KOD python syl_motor.py ornekler/merhaba.syl
+
+BOLUM 4. Testleri Doğrula
+KOD python -m unittest discover -s tests -v
+
+BOLUM_SONU
+
+BOLUM_BASI ekosistem
+ALT_BASLIK SYL Ekosistemi
+
+TABLO Modül | Açıklama | Durum
+SATIR SylAmbar | JSON belge veritabanı | ✅ Aktif
+SATIR SylSir | AES-256-GCM + RSA-4096 | ✅ Aktif
+SATIR SylDamga | QR + Orhun + Stegografi | ✅ Aktif
+SATIR SylOz | SHA-256/512/BLAKE2b özet | ✅ Aktif
+SATIR SylGor | .syl → HTML5 dönüştürücü | ✅ Aktif
+
+BOLUM_SONU
+
+PAYLAS https://mustafa-soylu-full-stack-developer.github.io/syl/
+FOOTER
