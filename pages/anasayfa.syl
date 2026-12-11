@@ -1,56 +1,109 @@
-SITE_ADI SYL Programlama Dili
+SITE_ADI SYL — Soylu Yazılım Lisanı
 TEMA syl
 ICON ⚡
 DILLER tr, en, de, fr, ar, ja
 REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl
 DEG SURUMU = 2.655
+DEG BASLANGIC = 2008
 
 NAV_ITEM Playground | #playground
 NAV_ITEM Özellikler | #ozellikler
+NAV_ITEM Hakkında | #hakkinda
 NAV_ITEM Kurulum | #kurulum
 NAV_ITEM Ekosistem | #ekosistem
 
 BOLUM_BASI hero
 
-BASLIK SYL — İki Dilli Programlama Dili
+BASLIK SYL — Soylu Yazılım Lisanı
 
-# TR blok
 LANG_BASLA tr
-METIN Türkçe ve İngilizce komutlarla kod yazın. TANIMLA veya LET, YAZDIR veya PRINT — siz seçin.
-METIN Motor saf Python. Sıfır harici bağımlılık. MIT lisansı.
+METIN Türkçe ve İngilizce komutlarla kod yazın. Orhun alfabesinin sadeliğinden ilham alan, 2008'den bu yana geliştirilen açık kaynak programlama dili.
 LANG_BITIS
 
-# EN blok
 LANG_BASLA en
-METIN Code in Turkish and English. TANIMLA or LET, YAZDIR or PRINT — your choice.
-METIN Pure Python engine. Zero external dependencies. MIT license.
+METIN Code in Turkish and English. Open-source programming language inspired by the simplicity of the Orkhon script, developed since 2008.
+LANG_BITIS
+
+LANG_BASLA de
+METIN Programmieren auf Türkisch und Englisch. Open-Source-Sprache, inspiriert vom Orchon-Alphabet, seit 2008 entwickelt.
+LANG_BITIS
+
+LANG_BASLA fr
+METIN Codez en turc et en anglais. Langage open-source inspiré de l'alphabet de l'Orkhon, développé depuis 2008.
+LANG_BITIS
+
+LANG_BASLA ar
+METIN البرمجة بالتركية والإنجليزية. لغة مفتوحة المصدر مستوحاة من الأبجدية التركية القديمة، قيد التطوير منذ 2008.
+LANG_BITIS
+
+LANG_BASLA ja
+METIN トルコ語と英語でプログラミング。オルホン文字にインスパイアされた2008年から開発中のオープンソース言語。
 LANG_BITIS
 
 STAT_GRID_BASI
-STAT 2.655 | Motor Versiyonu
-STAT 3.11+ | Python
-STAT 5 | Modül
+STAT Mustafa | Geliştirici
+STAT 2008 | Başlangıç Yılı
+STAT 2.655 | Versiyon
 STAT MIT | Lisans
 STAT_GRID_SONU
 
 DUGME ▶ Playground | #playground | primary
+DUGME 📖 Hikaye | #hakkinda | secondary
 DUGME ⌨ GitHub | https://github.com/mustafa-soylu-full-stack-developer/syl | ghost
 PWA_YUKLE Cihazına Yükle
 
 BOLUM_SONU
 
-BOLUM_BASI playground
-ALT_BASLIK ▶ Canlı Playground
+BOLUM_BASI hakkinda
+ALT_BASLIK SYL Nedir? Nereden Geldi?
 
-METIN Tarayıcıda gerçek çalışan SYL yorumlayıcısı. Sunucu gerekmez.
+LANG_BASLA tr
+METIN SYL, "Soylu Yazılım Lisanı"nın kısaltmasıdır. İsmin içinde hem SOYLU soyadı hem de bir nitelik var — Türkçede soylu; asil, köklü, kaliteli demektir.
+METIN 2008 yılında Mustafa SOYLU'nun not defterlerine düştüğü fikirlerle başladı. İlham kaynakları arasında MS 7. yüzyıldan kalma Orhun Kitabeleri'nin matematiksel düzeni, Anadolu kilimlerinin ve dokumalarının içindeki gizli simetrik şifreler ve eski Türkçenin sade sözdizimi yer alıyor.
+METIN Hedef sade ama büyük: Türkçe düşünen birinin İngilizce komutlarla savaşmasına gerek kalmasın. Yeni nesil geliştiriciler en hızlı, en güvenli ve en esnek şekilde projelerini hayata geçirebilsin.
+LANG_BITIS
 
-KOD # Türkçe ile yaz
-TANIMLA mesaj <- "Merhaba, Dünya!";
-YAZDIR(mesaj);
+LANG_BASLA en
+METIN SYL stands for "Soylu Yazılım Lisanı" — Soylu Software Language. The name contains both the creator's surname (SOYLU) and a quality marker — in Turkish, "soylu" means noble, distinguished.
+METIN It started in 2008 as notes in Mustafa SOYLU's notebook. Inspirations: the mathematical order of the 7th-century Orkhon inscriptions, the hidden symmetric patterns of Anatolian kilims, and the clean syntax of Old Turkic.
+METIN The goal is simple: someone who thinks in Turkish shouldn't have to fight English syntax. New generation developers should build projects at maximum speed, security and flexibility.
+LANG_BITIS
 
-KOD # Aynı program İngilizce
-LET msg <- "Hello, World!";
-PRINT(msg);
+LANG_BASLA de
+METIN SYL steht für "Soylu Yazılım Lisanı". Die Idee entstand 2008, inspiriert von den Orchon-Inschriften (7. Jh.) und den Mustern anatolischer Kelims.
+LANG_BITIS
+
+LANG_BASLA fr
+METIN SYL signifie "Soylu Yazılım Lisanı". L'idée est née en 2008, inspirée des inscriptions de l'Orkhon (VII s.) et des motifs des kilims anatoliens.
+LANG_BITIS
+
+LANG_BASLA ar
+METIN SYL تعني "Soylu Yazılım Lisanı". بدأت الفكرة عام 2008 مستوحاةً من نقوش أورخون (القرن 7 م) وأنماط السجاد الأناضولي.
+LANG_BITIS
+
+LANG_BASLA ja
+METIN SYLは"Soylu Yazılım Lisanı"の略。2008年にオルホン碑文（7世紀）とアナトリアのキリムに触発されて誕生。
+LANG_BITIS
+
+BOLUM Mustafa SOYLU Kimdir?
+
+LANG_BASLA tr
+METIN 1980 yılında Yozgat'ın Çandır ilçesinde doğdu. 2000'li yılların başından itibaren yazılım ve bilişim sektöründe çeşitli firmalarda ve kendi girişimlerinde projeler geliştirdi. E-ticaret, kurumsal yazılım, güvenlik sistemleri ve mobil uygulama bu yolculuğun birer durağı oldu.
+METIN SYL, bu birikimlerin doğal bir çıktısı. Ticari kaygıdan uzak, insanlık adına ücretsiz sürdürülen açık kaynak bir proje.
+LANG_BITIS
+
+LANG_BASLA en
+METIN Born in 1980 in Çandır, Yozgat, Turkey. Software engineer and entrepreneur with experience spanning e-commerce, enterprise software, security systems and mobile applications.
+METIN SYL is the natural product of these years. An open-source project, developed free of charge, with no commercial motive.
+LANG_BITIS
+
+LANG_BASLA de
+METIN Geboren 1980 in Çandır, Yozgat. Software-Ingenieur und Unternehmer. SYL ist kostenlos, Open Source, ohne Werbung.
+LANG_BITIS
+
+LANG_BASLA fr
+METIN Né en 1980 à Çandır, Yozgat. Ingénieur logiciel et entrepreneur. SYL est gratuit, open source, sans publicité.
+LANG_BITIS
 
 BOLUM_SONU
 
@@ -58,12 +111,12 @@ BOLUM_BASI ozellikler
 ALT_BASLIK Özellikler / Features
 
 KART_GRID_BASI
-KART İki Dilli Çekirdek | TANIMLA/LET, YAZDIR/PRINT, EGER/IF — ikisi de çalışır | 🌐
+KART İki Dilli Çekirdek | TANIMLA/LET, YAZDIR/PRINT — ikisi de çalışır | 🌐
+KART Orhun İlhamı | MS 7. yüzyıl alfabesinin matematiği kod yapısına yansıdı | 🏛
 KART Sıfır Bağımlılık | Sadece Python standart kütüphanesi | 📦
 KART SylAmbar | JSON belge veritabanı dahil | 🗄
-KART SylSir | AES-256-GCM + RSA-4096 şifreleme | 🛡
-KART SylDamga | QR kod + Orhun + steganografi | 🔳
-KART Açık Kaynak | MIT lisansı, katkıya açık | 🔓
+KART SylSir | RSA-4096 + AES-256-GCM | 🛡
+KART Açık Kaynak | MIT · Ücretsiz · Reklamsız · 2008'den beri | 🔓
 KART_GRID_SONU
 
 BOLUM_SONU
@@ -71,18 +124,10 @@ BOLUM_SONU
 BOLUM_BASI kurulum
 ALT_BASLIK Kurulum / Installation
 
-BOLUM 1. Depoyu Klonla
 KOD git clone https://github.com/mustafa-soylu-full-stack-developer/syl.git
 cd syl
-
-BOLUM 2. Bağımlılıkları Kur
-KOD pip install -r requirements.txt
-
-BOLUM 3. Çalıştır
-KOD python syl_motor.py ornekler/merhaba.syl
-
-BOLUM 4. Testleri Doğrula
-KOD python -m unittest discover -s tests -v
+pip install -r requirements.txt
+python syl_motor.py ornekler/merhaba.syl
 
 BOLUM_SONU
 
@@ -90,10 +135,10 @@ BOLUM_BASI ekosistem
 ALT_BASLIK SYL Ekosistemi
 
 TABLO Modül | Açıklama | Durum
-SATIR SylAmbar | JSON belge veritabanı | ✅ Aktif
-SATIR SylSir | AES-256-GCM + RSA-4096 | ✅ Aktif
-SATIR SylDamga | QR + Orhun + Stegografi | ✅ Aktif
-SATIR SylOz | SHA-256/512/BLAKE2b özet | ✅ Aktif
+SATIR SylAmbar | JSON belge veritabanı · atomik · shard | ✅ Aktif
+SATIR SylSir v2 | RSA-4096 + AES-256-GCM | ✅ Aktif
+SATIR SylDamga | QR · Orhun · Steganografi | ✅ Aktif
+SATIR SylOz | SHA-256/512/BLAKE2b özet motoru | ✅ Aktif
 SATIR SylGor | .syl → HTML5 dönüştürücü | ✅ Aktif
 
 BOLUM_SONU
