@@ -1,0 +1,7 @@
+# Kosul ornegi
+TANIMLА x <- 42;
+EGER x > 10 BASLA
+    YAZDIR("Buyuk sayi: " + x);
+BITIR DEGILSE BASLA
+    YAZDIR("Kucuk sayi");
+BITIR
