@@ -1,0 +1,6 @@
+# Dongu ornegi
+LET toplam <- 0;
+FOR i IN range(1, 6) BEGIN
+    toplam <- toplam + i;
+END
+PRINT(toplam);
