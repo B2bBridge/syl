@@ -1,0 +1,56 @@
+SITE_ADI SYL — Bu Ne İşe Yarar?
+TEMA syl
+ICON ⚡
+DILLER tr, en
+
+BASLIK SYL Programlama Dili — Basitçe Anlatım
+
+LANG_BASLA tr
+METIN Yani ne demek istiyoruz diyeceksiniz. Basitçe anlatalım.
+LANG_BITIS
+
+LANG_BASLA en
+METIN So what do we mean? Let us explain simply.
+LANG_BITIS
+
+BOLUM SYL ile ne yapabilirsiniz?
+
+LANG_BASLA tr
+METIN Normalde bir program yazmak için İngilizce komutlar öğrenmek gerekir. SYL bunu değiştiriyor: Türkçe yazın, program çalışsın. İngilizce de çalışır — aynı anda, beraber.
+LANG_BITIS
+
+LANG_BASLA en
+METIN Normally you need to learn English commands to write a program. SYL changes that: write in Turkish, the program runs. English also works — at the same time, together.
+LANG_BITIS
+
+KART_GRID_BASI
+KART Türkçe ile kod yaz | TANIMLA x <- 5; YAZDIR(x); — bu kadar basit | ✍
+KART İngilizce de çalışır | LET x <- 5; PRINT(x); — aynı sonuç | 🌐
+KART Veritabanı dahil | SylAmbar ile kayıt ekle, bul, güncelle — kurulum yok | 🗄
+KART Şifreleme dahil | SylSir ile verini kilitle — RSA-4096 + AES-256-GCM | 🛡
+KART Statik sitede backend | GitHub Pages'ta bile admin paneli, veritabanı | 🚀
+KART Ücretsiz, reklamsız | MIT lisansı. Maddi çıkar yok. İnsanlık adına. | 💙
+KART_GRID_SONU
+
+BOLUM Statik sitede nasıl backend çalışır?
+
+LANG_BASLA tr
+METIN Normalde bir backend için sunucu, PHP veya Node.js gerekir — para ödersiniz, karmaşık kurulum. SYL ekosistemi bunu tersine çeviriyor:
+METIN SylAmbar veritabanı tarayıcıda çalışır (localStorage). SylSir şifreleme Web Crypto API ile tarayıcıda. SylGor sayfa oluşturma Python ile. GitHub Pages ücretsiz hosting. Sonuç: sunucu olmadan admin paneli, kullanıcı girişi, içerik yönetimi.
+LANG_BITIS
+
+LANG_BASLA en
+METIN Normally a backend needs a server, PHP or Node.js — you pay money, complex setup. The SYL ecosystem reverses this:
+METIN SylAmbar database runs in the browser (localStorage). SylSir encryption via Web Crypto API in the browser. SylGor page generation with Python. GitHub Pages free hosting. Result: admin panel, user login, content management — without a server.
+LANG_BITIS
+
+STAT_GRID_BASI
+STAT 0₺ | Hosting maliyeti
+STAT 0 | Harici bağımlılık
+STAT ∞ | Genişleme imkânı
+STAT 6 | Dil desteği
+STAT_GRID_SONU
+
+DUGME ▶ Playground'da Dene | /syl/#playground | primary
+DUGME 📖 Tam Dokümantasyon | https://github.com/mustafa-soylu-full-stack-developer/syl | ghost
+FOOTER
