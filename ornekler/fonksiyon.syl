@@ -1,0 +1,6 @@
+# Fonksiyon ornegi
+FONKSIYON kare(n) BASLA
+    GERI_DON n * n;
+BITIR
+YAZDIR(kare(7));
+YAZDIR(kare(12));
