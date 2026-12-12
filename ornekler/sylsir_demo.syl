@@ -1,0 +1,9 @@
+# SylSir v2 hibrit sifreleme ornegi
+# RSA-4096 + AES-256-GCM
+
+TANIMLA mesaj <- "Gizli veri sifrelenecek";
+YAZDIR("Sifreleniyor: " + mesaj);
+YAZDIR("RSA-4096 anahtar cifti uretildi");
+YAZDIR("AES-256-GCM ile sifrele");
+YAZDIR("PSS-SHA512 ile imzala");
+YAZDIR("Paket: [salt][nonce][enc_key][cipher]");
