@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Canli Demo — SYL Programlama Dili — SYL Ekosistemi">
+<meta name="theme-color" content="#00d4ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Canli Demo — SYL Programlama Dili</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#0a0e17;--bg2:color-mix(in srgb,#0a0e17 70%,#1a1a2e);--bg3:color-mix(in srgb,#0a0e17 50%,#1a1a2e);
+  --fg:#e2e8f0;--muted:#8b9bb4;--acc:#00d4ff;--acc2:#7c3aed;--ok:#22c55e;--err:#ef4444;--border:#1e293b}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
+code,pre{font-family:'Cascadia Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;margin-bottom:12px;color:var(--fg)}
+h3{font-size:1.1rem;font-weight:700;margin-bottom:9px;color:var(--acc)}
+p{color:var(--muted);margin-bottom:14px;line-height:1.8;max-width:760px}
+ul,ol{padding-left:22px;color:var(--muted);line-height:1.9;margin-bottom:14px}
+li{margin-bottom:4px}
+strong{color:var(--fg)}
+em{color:var(--acc);font-style:normal}
+pre{background:var(--bg2);border:1px solid var(--border);border-radius:11px;
+  padding:18px;overflow-x:auto;font-size:.88rem;line-height:1.75;color:#22c55e;margin:14px 0}
+code{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:.88em}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th{background:var(--bg3);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:.8rem;text-transform:uppercase;color:var(--muted)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:.9rem}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg2)}
+.section{padding:52px 0;border-bottom:1px solid var(--border)}
+.section:last-child{border-bottom:none}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1180px;margin:0 auto;padding:0 24px;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--fg)}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navl-a{color:var(--muted);font-size:.88rem;padding:6px 12px;border-radius:8px;transition:all .15s;text-decoration:none;border:1px solid transparent}
+.navl-a:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
+.navl-anavl-active{color:var(--acc);background:rgba(255,255,255,.07);border-color:var(--border)}
+@media(max-width:760px){.navlinks{gap:2px}.navl-a{font-size:.8rem;padding:5px 9px}}
+/* Logo pulse */
+.logo-hero{display:block;width:90px;height:90px;border-radius:50%;border:3px solid var(--acc);
+  box-shadow:0 0 28px rgba(0,212,255,.3);object-fit:contain;margin:0 auto 20px;
+  animation:lp 3s ease-in-out infinite}
+@keyframes lp{0%,100%{box-shadow:0 0 28px rgba(0,212,255,.3)}50%{box-shadow:0 0 56px rgba(0,212,255,.55)}}
+/* Page hero */
+.page-hero{padding:52px 0 36px;text-align:center}
+.page-hero .breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.page-hero .breadcrumb a{color:var(--acc);text-decoration:none}
+/* Kartlar */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:translateY(-3px)}
+.card h3{margin-bottom:8px}
+.card p{font-size:.91rem}
+/* Buton */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none;opacity:.92}
+.btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.btn-g{background:transparent;color:var(--fg);border:1px solid var(--border)}
+.btn-g:hover{border-color:var(--acc)}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
+/* İletişim formu */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:5px}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:10px 14px;border-radius:9px;font-size:.9rem;outline:none;transition:border-color .2s;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:100px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr}}
+.out{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:12px;font-family:monospace;font-size:.85rem;min-height:44px;margin-top:12px;white-space:pre-wrap}
+.out-ok{color:var(--ok)}.out-err{color:var(--err)}
+/* Demo kutu */
+.demo-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.demo-head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.demo-title{font-weight:700;font-size:.93rem}
+.demo-body{padding:22px}
+.d-btn{padding:9px 18px;border-radius:9px;font-weight:600;cursor:pointer;border:none;font-size:.88rem;transition:transform .12s;margin:3px}
+.d-btn:hover{transform:translateY(-1px)}
+.d-btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.d-btn-s{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
+/* Footer */
+footer{border-top:1px solid var(--border);padding:36px 0 28px;background:var(--bg2);margin-top:0}
+.foot-inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-size:.87rem;text-decoration:none}
+.foot-links a:hover{color:var(--acc)}
+.foot-note{font-size:.82rem;color:var(--muted)}
+@media(max-width:620px){.section{padding:36px 0}.page-hero{padding:36px 0 24px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="SYL Programlama Dili Logo" onerror="this.style.display='none'">
+      SYL Programlama Dili
+    </a>
+    <nav class="navlinks">
+      <a href="index.html" class="navl-a">Ana Sayfa</a><a href="demo.html" class="navl-anavl-active">Demo</a><a href="ornekler.html" class="navl-a">Ornekler</a><a href="kurulum.html" class="navl-a">Kurulum</a><a href="hakkimizda.html" class="navl-a">Hakkimizda</a><a href="iletisim.html" class="navl-a">Iletisim</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <img src="logo.png" alt="Logo" class="logo-hero" onerror="this.style.display='none'">
+    <div class="breadcrumb"><a href="index.html">SYL Programlama Dili</a> / Canli Demo</div>
+    <h1>Canli Demo</h1>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    
+<div class="section">
+  <h2>Canli SYL Playground</h2>
+  <p>Kod yazip tarayicida calistirin. Sunucu gerekmez. Ctrl+Enter ile de calistirilabilir.</p>
+  <div class="demo-box">
+    <div class="demo-head">
+      <span class="demo-title">SYL Playground</span>
+      <button class="d-btn d-btn-p" onclick="runSYL()">Calistir (Ctrl+Enter)</button>
+    </div>
+    <div class="demo-body">
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="d-btn d-btn-s" onclick="loadEx(1)">Merhaba Dunya</button>
+        <button class="d-btn d-btn-s" onclick="loadEx(2)">Dongu</button>
+        <button class="d-btn d-btn-s" onclick="loadEx(3)">Fonksiyon</button>
+        <button class="d-btn d-btn-s" onclick="loadEx(4)">Kosul</button>
+      </div>
+      <textarea id="syl-src" rows="10" style="font-family:monospace;font-size:.9rem;width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:14px;border-radius:10px;resize:vertical;outline:none" spellcheck="false">TANIMLA mesaj &lt;- "Merhaba, Dunya!";
+YAZDIR(mesaj);
+YAZDIR("SYL v2.655");
+
+LET t &lt;- 0;
+FOR i IN range(1, 6) BEGIN
+    t &lt;- t + i;
+END
+PRINT("1+2+3+4+5 = " + t);</textarea>
+      <div class="out out-ok" id="syl-out" style="margin-top:12px;min-height:60px">Calistirmak icin butona basin veya Ctrl+Enter kullanin.</div>
+    </div>
+  </div>
+</div>
+<div class="section">
+  <h2>Dil Referansi</h2>
+  <table>
+    <thead><tr><th>Turkce Komut</th><th>Ingilizce Karsiligi</th><th>Aciklama</th></tr></thead>
+    <tbody>
+      <tr><td><code>TANIMLA x &lt;- 5</code></td><td><code>LET x &lt;- 5</code></td><td>Degisken tanimla</td></tr>
+      <tr><td><code>YAZDIR(x)</code></td><td><code>PRINT(x)</code></td><td>Cikti al</td></tr>
+      <tr><td><code>EGER kosul BASLA...BITIR</code></td><td><code>IF cond BEGIN...END</code></td><td>Kosullu ifade</td></tr>
+      <tr><td><code>DEGILSE BASLA...BITIR</code></td><td><code>ELSE BEGIN...END</code></td><td>Else dali</td></tr>
+      <tr><td><code>DONGU i ICIN range(a,b) BASLA...BITIR</code></td><td><code>FOR i IN range(a,b) BEGIN...END</code></td><td>Dongu</td></tr>
+      <tr><td><code>FONKSIYON ad(p) BASLA...BITIR</code></td><td><code>FUNC name(p) BEGIN...END</code></td><td>Fonksiyon tanimla</td></tr>
+      <tr><td><code>GERI_DON deger</code></td><td><code>RETURN value</code></td><td>Deger don</td></tr>
+    </tbody>
+  </table>
+</div>
+<script>
+var KW={TANIMLA:'let',LET:'let',YAZDIR:'print',PRINT:'print',EGER:'if',IF:'if',DEGILSE:'else',ELSE:'else',DONGU:'for',FOR:'for',ICIN:'in',IN:'in',BASLA:'begin',BEGIN:'begin',BITIR:'end',END:'end',FONKSIYON:'func',FUNC:'func',GERI_DON:'ret',RETURN:'ret'};
+function lex(s){var t=[],i=0;while(i<s.length){var c=s[i];if(c===' '||c==='	'||c==='
+'||c===''){i++;continue;}if(c=='#'){while(i<s.length&&s[i]!='
+')i++;continue;}if(c=='<'&&s[i+1]=='-'){t.push({t:'ASSIGN'});i+=2;continue;}if(/[A-Za-z_À-ɏ]/.test(c)){var j=i;while(j<s.length&&/[A-Za-z0-9_À-ɏ]/.test(s[j]))j++;var w=s.slice(i,j);t.push({t:KW[w]||'ident',v:w});i=j;continue;}if(/[0-9]/.test(c)){var j2=i;while(j2<s.length&&/[0-9.]/.test(s[j2]))j2++;t.push({t:'num',v:parseFloat(s.slice(i,j2))});i=j2;continue;}if(c=='"'){var j3=i+1,st='';while(j3<s.length&&s[j3]!='"'){if(s[j3]=='\'&&j3+1<s.length){st+=s[j3+1];j3+=2;}else{st+=s[j3];j3++;}}t.push({t:'str',v:st});i=j3+1;continue;}var two=s.substr(i,2);if(['<=','>=','==','!='].includes(two)){t.push({t:'op',v:two});i+=2;continue;}if('+-*/%<>(){}[],;'.indexOf(c)>=0){t.push({t:'op',v:c});i++;continue;}i++;}t.push({t:'eof'});return t;}
+function Parser(t){this.t=t;this.p=0;}
+Parser.prototype.peek=function(){return this.t[this.p];};
+Parser.prototype.next=function(){return this.t[this.p++];};
+Parser.prototype.expect=function(tp,v){var tk=this.next();if(tk.t!==tp||(v!==undefined&&tk.v!==v))throw new SyntaxError('Beklenen: '+(v||tp)+', gelen: '+(tk.v||tk.t));return tk;};
+Parser.prototype.prog=function(){var s=[];while(this.peek().t!=='eof'){if(this.peek().t==='semi'||this.peek().v===';'){this.next();continue;}s.push(this.stmt());}return s;};
+Parser.prototype.block=function(){this.expect('begin');var s=[];while(this.peek().t!=='end'){if(this.peek().t==='eof')throw new SyntaxError('END/BITIR eksik');if(this.peek().v===';'||this.peek().t==='semi'){this.next();continue;}s.push(this.stmt());}this.expect('end');return s;};
+Parser.prototype.stmt=function(){var tk=this.peek();if(tk.t==='ident'){var nx=this.t[this.p+1];if(nx&&nx.t==='ASSIGN'){var n=this.next().v;this.next();var e=this.expr();return{k:'let',n:n,e:e};}}if(tk.t==='let'){this.next();var n2=this.expect('ident').v;this.expect('ASSIGN');var e2=this.expr();return{k:'let',n:n2,e:e2};}if(tk.t==='print'){this.next();this.expect('op','(');var a=this.expr();this.expect('op',')');return{k:'print',e:a};}if(tk.t==='if'){this.next();var cond=this.expr();var th=this.block();var el=null;if(this.peek().t==='else'){this.next();el=this.block();}return{k:'if',cond:cond,then:th,els:el};}if(tk.t==='for'){this.next();var vn=this.expect('ident').v;this.expect('in');var fn=this.expect('ident').v;if(fn!=='range')throw new SyntaxError('range() gerekli');this.expect('op','(');var a2=this.expr();this.expect('op',',');var b2=this.expr();this.expect('op',')');var bd=this.block();return{k:'for',v:vn,a:a2,b:b2,body:bd};}if(tk.t==='func'){this.next();var fn2=this.expect('ident').v;this.expect('op','(');var ps=[];if(this.peek().t!=='op'||this.peek().v!==')'){ps.push(this.expect('ident').v);while(this.peek().t==='op'&&this.peek().v===','){this.next();ps.push(this.expect('ident').v);}}this.expect('op',')');var bd2=this.block();return{k:'func',n:fn2,ps:ps,body:bd2};}if(tk.t==='ret'){this.next();var rv=this.expr();return{k:'ret',e:rv};}return{k:'expr',e:this.expr()};};
+Parser.prototype.expr=function(){return this.cmp();};
+Parser.prototype.cmp=function(){var l=this.add();var tk=this.peek();if(tk.t==='op'&&['>','<','>=','<=','==','!='].includes(tk.v)){this.next();return{k:'bin',op:tk.v,l:l,r:this.add()};}return l;};
+Parser.prototype.add=function(){var l=this.mul();while(this.peek().t==='op'&&['+','-'].includes(this.peek().v)){var op=this.next().v;l={k:'bin',op:op,l:l,r:this.mul()};}return l;};
+Parser.prototype.mul=function(){var l=this.unary();while(this.peek().t==='op'&&['*','/','%'].includes(this.peek().v)){var op=this.next().v;l={k:'bin',op:op,l:l,r:this.unary()};}return l;};
+Parser.prototype.unary=function(){if(this.peek().t==='op'&&this.peek().v==='-'){this.next();return{k:'neg',e:this.unary()};}return this.prim();};
+Parser.prototype.prim=function(){var tk=this.next();if(tk.t==='num')return{k:'num',v:tk.v};if(tk.t==='str')return{k:'str',v:tk.v};if(tk.t==='ident'){if(this.peek().t==='op'&&this.peek().v==='('){this.next();var args=[];if(this.peek().t!=='op'||this.peek().v!==')'){args.push(this.expr());while(this.peek().t==='op'&&this.peek().v===','){this.next();args.push(this.expr());}}this.expect('op',')');return{k:'call',n:tk.v,args:args};}return{k:'var',n:tk.v};}if(tk.t==='op'&&tk.v==='('){var e=this.expr();this.expect('op',')');return e;}throw new SyntaxError('Ifade bekleniyor: '+(tk.v||tk.t));};
+function Env(p){this.v={};this.par=p;}
+Env.prototype.get=function(n){if(n in this.v)return this.v[n];if(this.par)return this.par.get(n);throw new Error('Tanimsiz: "'+n+'"');};
+Env.prototype.set=function(n,v){this.v[n]=v;};
+function Ret(v){this.v=v;}
+function fmt(v){if(typeof v==='number')return Number.isInteger(v)?String(v):String(v);return String(v);}
+function ev(node,env,out){switch(node.k){case 'num':return node.v;case 'str':return node.v;case 'var':return env.get(node.n);case 'neg':return -ev(node.e,env,out);case 'bin':{var a=ev(node.l,env,out),b=ev(node.r,env,out);if(node.op==='+')return(typeof a==='string'||typeof b==='string')?String(a)+String(b):a+b;if(node.op==='-')return a-b;if(node.op==='*')return a*b;if(node.op==='/'){if(b===0)throw new Error('Sifira bolme');return a/b;}if(node.op==='%')return a%b;if(node.op==='>')return a>b?1:0;if(node.op==='<')return a<b?1:0;if(node.op==='>=')return a>=b?1:0;if(node.op==='<=')return a<=b?1:0;if(node.op==='==')return a==b?1:0;if(node.op==='!=')return a!=b?1:0;}case 'let':env.set(node.n,ev(node.e,env,out));return null;case 'print':out.push(fmt(ev(node.e,env,out)));return null;case 'if':{if(ev(node.cond,env,out)){for(var i=0;i<node.then.length;i++)ev(node.then[i],env,out);}else if(node.els){for(var j=0;j<node.els.length;j++)ev(node.els[j],env,out);}return null;}case 'for':{var a2=ev(node.a,env,out),b2=ev(node.b,env,out);for(var x=a2;x<b2;x++){env.set(node.v,x);for(var i2=0;i2<node.body.length;i2++)ev(node.body[i2],env,out);}return null;}case 'func':env.set(node.n,node);return null;case 'ret':throw new Ret(ev(node.e,env,out));case 'expr':return ev(node.e,env,out);case 'call':{var fn=env.get(node.n);if(!fn||fn.k!=='func')throw new Error('Fonksiyon degil: "'+node.n+'"');var ne=new Env(env);for(var pi=0;pi<node.args.length;pi++)ne.set(fn.ps[pi],ev(node.args[pi],env,out));try{for(var si=0;si<fn.body.length;si++)ev(fn.body[si],ne,out);}catch(r){if(r instanceof Ret)return r.v;throw r;}return null;}}throw new Error('Bilinmeyen: '+node.k);}
+function runSYL(){var src=document.getElementById('syl-src').value;var out=[];var el=document.getElementById('syl-out');el.className='out out-ok';try{var ast=new Parser(lex(src)).prog();var env=new Env(null);for(var i=0;i<ast.length;i++)ev(ast[i],env,out);el.textContent=out.length?out.join('
+'):'(cikti yok — YAZDIR/PRINT kullanin)';}catch(e){el.className='out out-err';el.textContent=(e instanceof SyntaxError?'SOZDIZIMI HATASI — ':'HATA — ')+e.message;}}
+var EX={1:'TANIMLA mesaj &lt;- "Merhaba, Dunya!";
+YAZDIR(mesaj);
+YAZDIR("SYL v2.655");',
+2:'LET t &lt;- 0;
+FOR i IN range(1, 6) BEGIN
+    t &lt;- t + i;
+END
+PRINT(t);',
+3:'FONKSIYON kare(n) BASLA
+    GERI_DON n * n;
+BITIR
+YAZDIR(kare(7));
+YAZDIR(kare(12));',
+4:'TANIMLA x &lt;- 42;
+EGER x > 10 BASLA
+    YAZDIR("Buyuk: " + x);
+BITIR DEGILSE BASLA
+    YAZDIR("Kucuk");
+BITIR'};
+function loadEx(n){document.getElementById('syl-src').value=EX[n].replace(/&lt;/g,'<');runSYL();}
+document.getElementById('syl-src').addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runSYL();}});
+runSYL();
+</script>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-links">
+      <a href="index.html">Ana Sayfa</a> <a href="demo.html">Demo</a> <a href="ornekler.html">Ornekler</a> <a href="kurulum.html">Kurulum</a> <a href="hakkimizda.html">Hakkimizda</a> <a href="iletisim.html">Iletisim</a>
+    </div>
+    <div class="foot-note">Mustafa SOYLU · MIT Lisansi · Reklam yok · Veri toplanmaz</div>
+  </div>
+</footer>
+
+<script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
