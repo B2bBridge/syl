@@ -1,0 +1,13 @@
+# SYL CMS Demo — SYL diliyle yazilmis ornekler
+# Motor: python syl_motor.py ornekler/cms_demo.syl
+
+TANIMLA site_adi <- "SYL CMS";
+TANIMLA versiyon <- "1.0";
+YAZDIR("Merhaba " + site_adi + " v" + versiyon);
+
+LET kullanici_sayisi <- 0;
+FOR i IN range(1, 6) BEGIN
+    kullanici_sayisi <- kullanici_sayisi + 1;
+    PRINT("Kullanici " + kullanici_sayisi + " eklendi");
+END
+PRINT("Toplam kullanici: " + kullanici_sayisi);
