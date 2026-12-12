@@ -1,83 +1,97 @@
-# ⚡ SYL — Bilingual Programming Language
+# SYL — Soylu Yazilim Lisani
 
-[![CI](https://github.com/mustafa-soylu-full-stack-developer/syl/actions/workflows/ci.yml/badge.svg)](https://github.com/mustafa-soylu-full-stack-developer/syl/actions) [![License](https://img.shields.io/badge/license-MIT-green)](#) [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](#)
+> Bilingual scripting language — Turkish and English keywords in one
 
-> **[🌐 Canlı Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/syl/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/syl) · [Issues](https://github.com/mustafa-soylu-full-stack-developer/syl/issues)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://python.org)
+[![SYL](https://img.shields.io/badge/language-SYL-cyan.svg)](https://github.com/mustafa-soylu-full-stack-developer/syl)
+[![Live](https://img.shields.io/badge/live-GitHub%20Pages-green.svg)](https://mustafa-soylu-full-stack-developer.github.io/syl/)
+
+**[Canli Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/syl/)** — [GitHub](https://github.com/mustafa-soylu-full-stack-developer/syl) — [Issues](https://github.com/mustafa-soylu-full-stack-developer/syl/issues)
 
 ---
 
-## Türkçe
+## Turkce
 
-Türkçe ve İngilizce anahtar kelimelerle kod yazan açık kaynak betik dili.
+SYL (Soylu Yazilim Lisani), 2008 yilinda gelistirilmeye baslanan, Turkce ve Ingilizce anahtar kelimeleri ayni anda destekleyen acik kaynak betik dilidir. Orhun alfabesinden ilham alinmis, sifir harici bagimlilikla calisir.
 
-### Özellikler
+### Ozellikler
 
-- İki dilli çekirdek: TANIMLA/LET, YAZDIR/PRINT, EGER/IF
-- Sıfır harici bağımlılık (standart kütüphane)
-- SylAmbar: JSON belge veritabanı dahil
-- SylSir: AES-256-GCM şifreleme dahil
-- SylDamga: QR kod + Orhun transliterasyon dahil
-- Python 3.11–3.14 destekli, CI geçer
+- Iki dilli cekirdek: TANIMLA/LET, YAZDIR/PRINT, EGER/IF
+- Sifir harici bagimlilik (Python standart kutuphanesi)
+- SylAmbar: JSON belge veritabani dahil
+- SylSir v2: RSA-4096 + AES-256-GCM sifreleme dahil
+- SylDamga v2: QR kod, steganografi, Orhun transliterasyon
+- Python 3.11-3.14 CI gecti
 
-### Kurulum / Kullanım
+### Kurulum
 
 ```bash
+git clone https://github.com/mustafa-soylu-full-stack-developer/syl.git
+cd syl
 pip install -r requirements.txt
 python syl_motor.py ornekler/merhaba.syl
+python -m unittest discover -s tests -v
 ```
 
 ---
 
 ## English
 
-Open-source scripting language that accepts Turkish and English keywords interchangeably.
+SYL (Soylu Yazilim Lisani) is an open-source scripting language developed since 2008 that accepts Turkish and English keywords interchangeably. Inspired by the Orkhon script, zero external dependencies.
 
 ### Features
 
 - Bilingual core: TANIMLA/LET, YAZDIR/PRINT, EGER/IF
-- Zero external dependencies (standard library only)
+- Zero external dependencies
 - SylAmbar: JSON document database included
-- SylSir: AES-256-GCM encryption included
-- SylDamga: QR code + Orkhon transliteration included
-- Tested on Python 3.11–3.14, CI passing
-
-### Quick Start
-
-```bash
-pip install -r requirements.txt
-python syl_motor.py ornekler/merhaba.syl
-```
+- SylSir v2: RSA-4096 + AES-256-GCM encryption included
+- SylDamga v2: QR code, steganography, Orkhon transliteration
+- CI passing on Python 3.11-3.14
 
 ---
 
-## 📱 PWA — Cihazına Yükle / Install on Device
+## SYL Ekosistemi
 
-| Platform | Adımlar |
-|----------|---------|
-| 🤖 Android | Chrome → ⋮ → Ana ekrana ekle |
-| 🍎 iPhone/iPad | Safari → Paylaş ↑ → Ana Ekrana Ekle |
-| 💻 Windows/Mac | Chrome/Edge → ⊕ adres çubuğu → Yükle |
+Bu proje SYL programlama dili ekosistemi ile geliştirilmiştir.
 
-İnternetsiz çalışır · Reklam yok · Veri toplanmaz · MIT lisansı
-
----
-
-## 🤝 Katkı / Contributing
-
-Öneri, hata bildirimi veya katkı için:
-
-- **[💡 Öneri Gönder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?template=suggestion.md)**
-- **[🐛 Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?template=bug_report.md)**
-- Pull Request: `main` branch'ine gönderin, CI geçmeli
+| Modül | Aciklama |
+|-------|----------|
+| [SYL](https://github.com/mustafa-soylu-full-stack-developer/syl) | Iki dilli programlama dili (TR/EN) |
+| [SylSir v2](https://github.com/mustafa-soylu-full-stack-developer/sylsir) | RSA-4096 + AES-256-GCM sifreleme |
+| [SylDamga v2](https://github.com/mustafa-soylu-full-stack-developer/syldamga) | QR kod, steganografi, Orhun |
+| [SylAmbar](https://github.com/mustafa-soylu-full-stack-developer/sylambar) | JSON belge veritabani |
+| [SylOz](https://github.com/mustafa-soylu-full-stack-developer/syloz) | SHA-256/512/BLAKE2b ozet motoru |
+| [SylGor](https://github.com/mustafa-soylu-full-stack-developer/sylgor) | .syl → HTML5 donusturucu |
 
 ---
 
-## 📬 İletişim / Contact
+## PWA — Cihazina Yukle / Install on Device
 
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa--soylu--full--stack--developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-[![X](https://img.shields.io/badge/X-mustafasoylu-black?logo=x)](https://x.com/mustafasoylu)
+| Platform | Steps |
+|----------|-------|
+| Android | Chrome → menu → Add to Home Screen |
+| iPhone/iPad | Safari → Share → Add to Home Screen |
+| Windows/Mac | Chrome/Edge → address bar icon → Install |
+
+Internetsiz calisir · Reklam yok · Veri toplanmaz · MIT lisansi
 
 ---
 
-<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
+## Katki / Contributing
+
+- [Oneri Gonder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?template=suggestion.md)
+- [Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?template=bug_report.md)
+- Pull Request: `main` branch'ine gonderin, CI gecmeli
+
+---
+
+## Iletisim / Contact
+
+[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black.svg?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5.svg?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
+[![X](https://img.shields.io/badge/X-mustafasoylu-black.svg?logo=x)](https://x.com/mustafasoylu)
+
+---
+
+<sub>Mustafa SOYLU tarafindan insanlik adina ucretsiz gelistirilmistir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
