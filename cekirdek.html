@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="SYL Motor Mimarisi — Lexer, Parser, AST, Evaluator. Türkçe-İngilizce iki dilli programlama dilinin ana çekirdeği. Animasyonlu pipeline, canlı örnekler.">
+<meta name="keywords" content="SYL motor, programlama dili çekirdeği, lexer, parser, AST, interpreter, Türkçe programlama, bilingual programming language, SYL engine, Mustafa SOYLU">
+<meta name="theme-color" content="#00d4ff">
+<title>SYL Çekirdeği — Motor Mimarisi & Sahada Kullanım</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#0a0e17;--bg2:#0f1524;--bg3:#151d30;--bg4:#1b2440;
+  --fg:#e2e8f0;--muted:#8b9bb4;--acc:#00d4ff;--acc2:#7c3aed;
+  --ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--border:#1e293b}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75}
+code,pre{font-family:'Cascadia Code','Fira Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:68px 0}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:12px;font-weight:700}
+h3{font-size:1.1rem;font-weight:700;margin-bottom:9px;color:var(--acc)}
+p{color:var(--muted);margin-bottom:12px;line-height:1.8;max-width:800px}
+ul,ol{padding-left:22px;color:var(--muted);line-height:1.9;margin-bottom:12px}
+li{margin-bottom:4px}
+strong{color:var(--fg)}
+em{color:var(--acc);font-style:normal}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,14,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1180px;margin:0 auto;padding:0 24px;flex-wrap:wrap;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--fg)}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
+.navlinks{display:flex;gap:3px;flex-wrap:wrap}
+.navl{color:var(--muted);font-size:.87rem;padding:6px 11px;border-radius:8px;text-decoration:none;border:1px solid transparent;transition:all .15s}
+.navl:hover{color:var(--acc);background:rgba(0,212,255,.07);text-decoration:none}
+.navl.active{color:var(--acc);background:rgba(0,212,255,.1);border-color:var(--border)}
+@media(max-width:820px){.navlinks{gap:2px}.navl{font-size:.8rem;padding:5px 8px}}
+
+/* Hero bölümü */
+.hero{padding:72px 0 52px;background:radial-gradient(700px 400px at 10% 20%,rgba(0,212,255,.08),transparent),
+  radial-gradient(600px 300px at 90% 80%,rgba(124,58,237,.07),transparent)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;line-height:1.15;margin-bottom:14px}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.07rem;color:var(--muted);margin-bottom:22px;max-width:560px}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:11px;font-weight:600;font-size:.94rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.btn-g{background:transparent;color:var(--fg);border:1px solid var(--border)}
+.btn-g:hover{border-color:var(--acc)}
+.btn-cms{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff}
+
+/* Motor şema kutusu */
+.motor-schema{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;font-family:monospace;font-size:.82rem;line-height:1.6}
+.ms-step{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:10px;margin-bottom:8px;transition:background .2s}
+.ms-step:hover{background:var(--bg3)}
+.ms-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0}
+.ms-title{font-weight:700;color:var(--fg);font-size:.88rem;min-width:140px}
+.ms-desc{color:var(--muted);font-size:.78rem}
+.ms-arrow{text-align:center;color:var(--acc);font-size:1.1rem;padding:2px 0}
+
+/* ANİMASYON — Pipeline */
+.pipeline{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;margin:24px 0}
+.pipeline-title{font-size:.97rem;font-weight:700;margin-bottom:18px;color:var(--acc)}
+.pipeline-steps{display:flex;align-items:center;gap:0;overflow-x:auto;padding:4px 0}
+.ps{background:var(--bg3);border:2px solid var(--border);border-radius:12px;padding:14px 16px;min-width:130px;text-align:center;flex-shrink:0;transition:all .4s;position:relative}
+.ps.active{border-color:var(--acc);background:rgba(0,212,255,.1);box-shadow:0 0 20px rgba(0,212,255,.2);transform:translateY(-3px)}
+.ps.done{border-color:var(--ok);background:rgba(34,197,94,.08)}
+.ps .ps-num{width:24px;height:24px;border-radius:50%;background:var(--border);color:var(--muted);font-size:.74rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.ps.active .ps-num{background:var(--acc);color:#000}
+.ps.done .ps-num{background:var(--ok);color:#000}
+.ps .ps-name{font-size:.82rem;font-weight:700;color:var(--fg);margin-bottom:4px}
+.ps .ps-io{font-size:.7rem;font-family:monospace;color:var(--acc);min-height:14px;word-break:break-all}
+.ps-arr{padding:0 6px;color:var(--acc);font-size:1.3rem;flex-shrink:0}
+.anim-ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ac-btn{padding:8px 17px;border-radius:9px;font-weight:700;cursor:pointer;border:none;font-size:.85rem;transition:transform .12s}
+.ac-btn:hover{transform:translateY(-1px)}
+.ac-play{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.ac-step{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
+.ac-reset{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--err)}
+.anim-status{margin-top:10px;padding:9px 14px;background:var(--bg3);border-radius:9px;font-size:.83rem;color:var(--muted);min-height:34px;border:1px solid var(--border)}
+
+/* Canlı Playground */
+.playground{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:22px 0}
+.pg-head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:var(--bg3);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:9px}
+.pg-title{font-weight:700;font-size:.93rem}
+.pg-run{background:linear-gradient(90deg,var(--ok),#16a34a);color:#04140b;border:none;padding:8px 20px;border-radius:9px;font-weight:700;font-size:.88rem;cursor:pointer}
+.pg-body{display:grid;grid-template-columns:1fr 1fr;min-height:320px}
+@media(max-width:820px){.pg-body{grid-template-columns:1fr}}
+.pg-code{padding:18px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:11px}
+@media(max-width:820px){.pg-code{border-right:none;border-bottom:1px solid var(--border)}}
+.ex-chips{display:flex;gap:7px;flex-wrap:wrap}
+.ex-chip{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:8px;font-size:.78rem;cursor:pointer;transition:all .15s}
+.ex-chip:hover,.ex-chip.on{border-color:var(--acc);color:var(--acc)}
+#sylsrc{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:11px;color:var(--fg);padding:14px;font-family:monospace;font-size:.88rem;line-height:1.75;resize:vertical;min-height:200px;outline:none}
+#sylsrc:focus{border-color:var(--acc)}
+.pg-out-col{padding:18px;display:flex;flex-direction:column}
+.pg-out-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px}
+#sylout{flex:1;background:#04070d;border:1px solid var(--border);border-radius:11px;padding:14px;font-family:monospace;font-size:.88rem;line-height:1.75;white-space:pre-wrap;color:var(--ok);overflow:auto;min-height:180px}
+#sylout.err{color:var(--err)}
+.pg-note{padding:9px 20px;background:var(--bg3);border-top:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+
+/* Kod blokları */
+.code-block{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:16px 0}
+.cb-bar{display:flex;justify-content:space-between;padding:9px 15px;background:var(--bg3);border-bottom:1px solid var(--border);font-size:.8rem;color:var(--muted)}
+.cb-copy{background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:4px 11px;cursor:pointer;font-size:.76rem}
+.cb-copy:hover{border-color:var(--acc);color:var(--acc)}
+.cb-code{padding:18px;overflow-x:auto;font-size:.87rem;line-height:1.75;color:var(--ok);font-family:monospace}
+.kw{color:#c084fc}.fn{color:#00d4ff}.st{color:#86efac}.nm{color:#fbbf24}.cm{color:#64748b}.kw2{color:#f9a8d4}
+
+/* CMS Vitrin */
+.cms-vitrin{background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(139,92,246,.07));border:1px solid rgba(99,102,241,.3);border-radius:18px;padding:36px;margin:28px 0}
+.cms-vitrin h3{font-size:1.3rem;margin-bottom:9px;color:#818cf8}
+.cms-vitrin p{max-width:720px}
+.cms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.cms-card{background:rgba(0,0,0,.2);border:1px solid rgba(99,102,241,.2);border-radius:11px;padding:16px}
+.cms-card .cc-ic{font-size:1.5rem;margin-bottom:8px}
+.cms-card h4{font-size:.91rem;margin-bottom:5px;color:var(--fg)}
+.cms-card p{font-size:.83rem;color:var(--muted);max-width:none}
+.cms-btn-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+
+/* Feature grid */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
+.feat{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
+.feat:hover{border-color:rgba(0,212,255,.35);transform:translateY(-3px)}
+.feat .fi{font-size:1.8rem;margin-bottom:12px}
+.feat h3{color:var(--fg);font-size:1rem}
+.feat p{font-size:.91rem}
+
+/* Versyon timeline */
+.timeline{display:flex;flex-direction:column;gap:14px;margin:20px 0}
+.tl-item{display:flex;gap:16px;padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;align-items:flex-start}
+.tl-ver{font-size:.8rem;font-weight:700;color:var(--acc);font-family:monospace;min-width:52px;padding-top:2px}
+.tl-text{font-size:.88rem;color:var(--muted);line-height:1.6}
+.tl-text strong{color:var(--fg)}
+.tl-text code{background:var(--bg3);padding:1px 6px;border-radius:4px;font-size:.82em;color:var(--acc)}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:44px 0 32px;background:var(--bg2)}
+.foot-inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-size:.87rem;text-decoration:none}
+.foot-links a:hover{color:var(--acc)}
+.foot-note{font-size:.82rem;color:var(--muted)}
+.foot-syl{font-size:.78rem;color:var(--muted);margin-top:5px}
+
+@keyframes stepGlow{0%{transform:scale(.97)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade-in{animation:fadeIn .4s ease}
+@media(max-width:620px){section{padding:48px 0}.hero{padding:52px 0 36px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="SYL Logo" onerror="this.style.display='none'">
+      SYL
+    </a>
+    <nav class="navlinks">
+      <a class="navl" href="index.html">Ana Sayfa</a>
+      <a class="navl active" href="cekirdek.html">Çekirdek</a>
+      <a class="navl" href="demo.html">Playground</a>
+      <a class="navl" href="ornekler.html">Örnekler</a>
+      <a class="navl" href="kurulum.html">Kurulum</a>
+      <a class="navl" href="hakkimizda.html">Hakkımızda</a>
+      <a class="navl" href="iletisim.html">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>SYL <span class="grad">Ana Çekirdeği</span></h1>
+        <p class="lead">
+          Lexer → Parser → AST → Evaluator. 2008'den bu yana geliştirilen,
+          Türkçe ve İngilizce komutları aynı anda anlayan motor. Saf Python,
+          sıfır bağımlılık, 74 KB kaynak kodu.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-p" href="#pipeline">▶ Animasyonu İzle</a>
+          <a class="btn btn-p" href="#playground" style="background:var(--bg3);color:var(--fg);border:1px solid var(--border)">⌨ Dene</a>
+          <a class="btn btn-cms" href="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/" target="_blank" rel="noopener">🗂 SYL CMS Demo</a>
+          <a class="btn btn-g" href="https://github.com/mustafa-soylu-full-stack-developer/syl" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="motor-schema">
+        <div class="ms-step">
+          <div class="ms-num">1</div>
+          <div>
+            <div class="ms-title">Kaynak Kod</div>
+            <div class="ms-desc">merhaba.syl · Türkçe/İngilizce karışık</div>
+          </div>
+        </div>
+        <div class="ms-arrow">↓</div>
+        <div class="ms-step">
+          <div class="ms-num">2</div>
+          <div>
+            <div class="ms-title">Lexer (Tokenizer)</div>
+            <div class="ms-desc">TANIMLA → LET · YAZDIR → PRINT</div>
+          </div>
+        </div>
+        <div class="ms-arrow">↓</div>
+        <div class="ms-step">
+          <div class="ms-num">3</div>
+          <div>
+            <div class="ms-title">Parser</div>
+            <div class="ms-desc">Token listesi → AST ağacı</div>
+          </div>
+        </div>
+        <div class="ms-arrow">↓</div>
+        <div class="ms-step">
+          <div class="ms-num">4</div>
+          <div>
+            <div class="ms-title">Evaluator</div>
+            <div class="ms-desc">AST → çalıştırma → çıktı</div>
+          </div>
+        </div>
+        <div class="ms-arrow">↓</div>
+        <div class="ms-step">
+          <div class="ms-num">5</div>
+          <div>
+            <div class="ms-title">Çıktı / Web Sunucu</div>
+            <div class="ms-desc">stdout · HTTP · SylAmbar · SylSir</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:.74rem;color:var(--muted);border-top:1px solid var(--border);padding-top:11px">
+          Motor: <code>src/syl/engine.py</code> · v2.655 · 74 KB · MIT
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANİMASYONLU PİPELİNE -->
+<section id="pipeline" style="background:var(--bg2)">
+  <div class="container">
+    <h2>🎬 Motor Pipeline — Adım Adım</h2>
+    <p>Bir SYL programı motorda nasıl çalışır? Her adımı gerçek veriyle canlandırın.</p>
+
+    <div class="pipeline">
+      <div class="pipeline-title">⚙️ <code>TANIMLA mesaj &lt;- "Merhaba"; YAZDIR(mesaj);</code> işlenişi</div>
+      <div class="pipeline-steps">
+        <div class="ps" id="ps0">
+          <div class="ps-num">1</div>
+          <div class="ps-name">Kaynak</div>
+          <div class="ps-io" id="pi0">Ham .syl kodu</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ps1">
+          <div class="ps-num">2</div>
+          <div class="ps-name">Lexer</div>
+          <div class="ps-io" id="pi1">Tokenlar</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ps2">
+          <div class="ps-num">3</div>
+          <div class="ps-name">Parser</div>
+          <div class="ps-io" id="pi2">AST Düğümü</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ps3">
+          <div class="ps-num">4</div>
+          <div class="ps-name">Env (Ortam)</div>
+          <div class="ps-io" id="pi3">Değişken tablosu</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ps4">
+          <div class="ps-num">5</div>
+          <div class="ps-name">Eval</div>
+          <div class="ps-io" id="pi4">İfade değerlendirme</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ps5">
+          <div class="ps-num">6</div>
+          <div class="ps-name">Çıktı</div>
+          <div class="ps-io" id="pi5">stdout / HTTP</div>
+        </div>
+      </div>
+      <div class="anim-ctrl">
+        <button class="ac-btn ac-play" onclick="playPipeline()">▶ Otomatik Oynat</button>
+        <button class="ac-btn ac-step" onclick="nextPipelineStep()">⏭ Adım Adım</button>
+        <button class="ac-btn ac-reset" onclick="resetPipeline()">↺ Sıfırla</button>
+      </div>
+      <div class="anim-status" id="pipeline-status">▶ "Otomatik Oynat" veya "Adım Adım" butonuna basın.</div>
+    </div>
+
+    <!-- İkinci pipeline — SylAmbar entegrasyonu -->
+    <div class="pipeline" style="margin-top:20px">
+      <div class="pipeline-title">🗄 SylAmbar Entegrasyonu — Veritabanına Kaydet</div>
+      <div class="pipeline-steps">
+        <div class="ps" id="ap0">
+          <div class="ps-num">1</div>
+          <div class="ps-name">SYL Kodu</div>
+          <div class="ps-io" id="ai0">ambar.insert()</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ap1">
+          <div class="ps-num">2</div>
+          <div class="ps-name">SylAmbar</div>
+          <div class="ps-io" id="ai1">JSON Belge</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ap2">
+          <div class="ps-num">3</div>
+          <div class="ps-name">SylSir v2</div>
+          <div class="ps-io" id="ai2">AES-256-GCM</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ap3">
+          <div class="ps-num">4</div>
+          <div class="ps-name">Atomik Yaz</div>
+          <div class="ps-io" id="ai3">.ambar dosyası</div>
+        </div>
+        <span class="ps-arr">→</span>
+        <div class="ps" id="ap4">
+          <div class="ps-num">5</div>
+          <div class="ps-name">SYL CMS</div>
+          <div class="ps-io" id="ai4">Admin paneli</div>
+        </div>
+      </div>
+      <div class="anim-ctrl">
+        <button class="ac-btn ac-play" onclick="playAmbar()">▶ Oynat</button>
+        <button class="ac-btn ac-reset" onclick="resetAmbar()">↺ Sıfırla</button>
+      </div>
+      <div class="anim-status" id="ambar-status">SYL → SylAmbar → SylSir → SYL CMS zincirini animasyonla izleyin.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CANLÜ PLAYGROUND -->
+<section id="playground">
+  <div class="container">
+    <h2>⌨️ Canlı SYL Playground</h2>
+    <p>Kod yazın, tarayıcıda gerçek çalışır. Ctrl+Enter kısayolu. SYL motorunun tarayıcı versiyonu.</p>
+    <div class="playground">
+      <div class="pg-head">
+        <span class="pg-title">💻 SYL Motor v2.655 — Tarayıcı Playground</span>
+        <button class="pg-run" id="runBtn" onclick="runSYL()">▶ Çalıştır (Ctrl+Enter)</button>
+      </div>
+      <div class="pg-body">
+        <div class="pg-code">
+          <div class="ex-chips">
+            <button class="ex-chip on" data-ex="1">Merhaba</button>
+            <button class="ex-chip" data-ex="2">Döngü</button>
+            <button class="ex-chip" data-ex="3">Fonksiyon</button>
+            <button class="ex-chip" data-ex="4">Koşul</button>
+            <button class="ex-chip" data-ex="5">İki Dilli</button>
+            <button class="ex-chip" data-ex="6">CMS Veri</button>
+          </div>
+          <textarea id="sylsrc" spellcheck="false" aria-label="SYL kaynak kodu"></textarea>
+        </div>
+        <div class="pg-out-col">
+          <div class="pg-out-label">Çıktı / Output</div>
+          <div id="sylout" aria-live="polite">Çalıştır butonuna basın...</div>
+        </div>
+      </div>
+      <div class="pg-note">
+        Desteklenen: TANIMLA/LET · YAZDIR/PRINT · EGER/IF-DEGILSE/ELSE · DONGU/FOR · FONKSIYON/FUNC · GERI_DON/RETURN · aritmetik · string
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAHADA KULLANIM — SYL CMS -->
+<section id="sahada" style="background:var(--bg2)">
+  <div class="container">
+    <h2>🏭 Sahada Kullanım — SYL CMS</h2>
+    <p>SYL çekirdeği teoride kalmıyor. SYL CMS, motorun gerçek sahada kullanım örneğidir:</p>
+
+    <div class="cms-vitrin">
+      <h3>🗂 SYL CMS — SYL Araçlarıyla Geliştirilmiş Statik CMS</h3>
+      <p>Sunucu olmadan, 25+ ücretsiz platformda tam çalışan içerik yönetim sistemi. Rol tabanlı yetki, içerik yönetimi, medya kütüphanesi — hepsi SYL ekosistemiyle.</p>
+      <div class="cms-grid">
+        <div class="cms-card">
+          <div class="cc-ic">🗄</div>
+          <h4>SylAmbar Veritabanı</h4>
+          <p>JSON belge deposu. Statik sitede gerçek CRUD. Şişmez.</p>
+        </div>
+        <div class="cms-card">
+          <div class="cc-ic">🛡</div>
+          <h4>SylSir v2 Şifreleme</h4>
+          <p>Oturum AES-256-GCM ile korunuyor. Web Crypto API.</p>
+        </div>
+        <div class="cms-card">
+          <div class="cc-ic">🔍</div>
+          <h4>SylOz Bütünlük</h4>
+          <p>SHA-256 ile veri doğrulama. Tahrip tespiti.</p>
+        </div>
+        <div class="cms-card">
+          <div class="cc-ic">🎨</div>
+          <h4>SylGor Render</h4>
+          <p>.syl → HTML5. Bu sayfanın kaynağı da .syl dosyası.</p>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,.2);border:1px solid rgba(99,102,241,.2);border-radius:11px;padding:18px;margin:14px 0">
+        <div style="font-size:.82rem;color:#818cf8;font-weight:700;margin-bottom:11px">Demo Girişleri — Hemen Deneyin</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:.85rem">
+          <div><code style="color:var(--acc)">admin</code> / <code style="color:var(--acc)">syl2024</code> — Süper Admin</div>
+          <div><code style="color:var(--acc)">editor</code> / <code style="color:var(--acc)">edit123</code> — Editör</div>
+          <div><code style="color:var(--acc)">uye</code> / <code style="color:var(--acc)">uye456</code> — Üye</div>
+          <div><code style="color:var(--acc)">misafir</code> / <code style="color:var(--acc)">mis789</code> — Misafir</div>
+        </div>
+      </div>
+      <div class="cms-btn-row">
+        <a class="btn btn-cms" href="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/" target="_blank" rel="noopener">🗂 CMS Demo — Hemen Dene</a>
+        <a class="btn btn-g" href="https://github.com/mustafa-soylu-full-stack-developer/syl-cms" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-g" href="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/platformlar.html" target="_blank" rel="noopener">25+ Platform</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTORDAKİ GERÇEKLİK -->
+<section id="gercek">
+  <div class="container">
+    <h2>🔬 Motorda Gerçek Kod — engine.py</h2>
+    <p>74 KB'lık <code>src/syl/engine.py</code> dosyasından gerçek yapılar:</p>
+
+    <h3>1. Anahtar Kelime Eşleştirmesi (Çift Dilli Çekirdek)</h3>
+    <div class="code-block">
+      <div class="cb-bar"><span>src/syl/engine.py — KEYWORDS</span><button class="cb-copy" onclick="copyCode('cb1')">⧉ Kopyala</button></div>
+      <pre class="cb-code" id="cb1"><span class="cm"># Motor hem Türkçe hem İngilizce komutları eşleştirir</span>
+<span class="cm"># STYLE_PROPERTIES: Türkçe CSS → İngilizce CSS</span>
+STYLE_PROPERTIES = {
+    <span class="st">"arkaplan"</span>:    <span class="st">"background"</span>,
+    <span class="st">"yazi-rengi"</span>:  <span class="st">"color"</span>,
+    <span class="st">"genislik"</span>:    <span class="st">"width"</span>,
+    <span class="st">"yukseklik"</span>:   <span class="st">"height"</span>,
+    <span class="st">"kose-yuvarla"</span>:<span class="st">"border-radius"</span>,
+    <span class="st">"golge"</span>:       <span class="st">"box-shadow"</span>,
+    <span class="st">"canlandir"</span>:   <span class="st">"animation"</span>,
+    <span class="st">"yazi-boyutu"</span>: <span class="st">"font-size"</span>,
+    <span class="st">"hizala"</span>:      <span class="st">"text-align"</span>,
+    <span class="st">"gecis"</span>:       <span class="st">"transition"</span>,
+}
+
+<span class="cm"># Tokenizer — TANIMLA ve LET aynı</span>
+<span class="cm"># Kaynak: src/syl/engine.py ~satır 120</span>
+KW_TR_TO_EN = {
+    <span class="st">"TANIMLA"</span>:   <span class="st">"LET"</span>,
+    <span class="st">"YAZDIR"</span>:    <span class="st">"PRINT"</span>,
+    <span class="st">"EGER"</span>:      <span class="st">"IF"</span>,
+    <span class="st">"DEGILSE"</span>:   <span class="st">"ELSE"</span>,
+    <span class="st">"DONGU"</span>:     <span class="st">"FOR"</span>,
+    <span class="st">"BASLA"</span>:     <span class="st">"BEGIN"</span>,
+    <span class="st">"BITIR"</span>:     <span class="st">"END"</span>,
+    <span class="st">"FONKSIYON"</span>: <span class="st">"FUNC"</span>,
+    <span class="st">"GERI_DON"</span>:  <span class="st">"RETURN"</span>,
+    <span class="st">"ICIN"</span>:      <span class="st">"IN"</span>,
+}</pre>
+    </div>
+
+    <h3>2. Güvenlik Sınırları</h3>
+    <div class="code-block">
+      <div class="cb-bar"><span>src/syl/engine.py — Güvenlik sabitleri</span><button class="cb-copy" onclick="copyCode('cb2')">⧉ Kopyala</button></div>
+      <pre class="cb-code" id="cb2"><span class="cm"># Kaynak boyutu: maks 64 KB</span>
+MAX_SOURCE_BYTES  = <span class="nm">64</span> * <span class="nm">1024</span>
+
+<span class="cm"># Çıktı boyutu: maks 64 KB</span>
+MAX_OUTPUT_BYTES  = <span class="nm">64</span> * <span class="nm">1024</span>
+
+<span class="cm"># Döngü limiti: 10.000 iterasyon</span>
+MAX_LOOP_ITEMS    = <span class="nm">10_000</span>
+
+<span class="cm"># Özyineleme derinliği: maks 100</span>
+MAX_CALL_DEPTH    = <span class="nm">100</span>
+
+<span class="cm"># Dosya boyutu: maks 2 MB</span>
+MAX_FILE_BYTES    = <span class="nm">2</span> * <span class="nm">1024</span> * <span class="nm">1024</span></pre>
+    </div>
+
+    <h3>3. SylAmbar ile Sahada Kullanım</h3>
+    <div class="code-block">
+      <div class="cb-bar"><span>sahada_ornek.syl — SylAmbar entegrasyonu</span><button class="cb-copy" onclick="copyCode('cb3')">⧉ Kopyala</button></div>
+      <pre class="cb-code" id="cb3"><span class="cm"># SYL motoru + SylAmbar = Sunucusuz backend</span>
+<span class="cm"># python syl_motor.py sahada_ornek.syl</span>
+
+<span class="kw">TANIMLA</span> kullanici_adi <span class="kw2">&lt;-</span> <span class="st">"Mustafa SOYLU"</span>;
+<span class="kw">TANIMLA</span> rol           <span class="kw2">&lt;-</span> <span class="st">"admin"</span>;
+<span class="kw">YAZDIR</span>(<span class="st">"Giris yapan: "</span> + kullanici_adi);
+
+<span class="cm"># SylAmbar ile kayit ekle</span>
+<span class="cm"># ambar = SylAmbarMotoru("kullanicilar.ambar")</span>
+<span class="cm"># ambar.insert("oturumlar", {</span>
+<span class="cm">#     "kullanici": kullanici_adi,</span>
+<span class="cm">#     "rol": rol,</span>
+<span class="cm">#     "zaman": simdiki_zaman()</span>
+<span class="cm"># })</span>
+
+<span class="kw">EGER</span> rol == <span class="st">"admin"</span> <span class="kw">BASLA</span>
+    <span class="kw">YAZDIR</span>(<span class="st">"Admin paneline hos geldiniz!"</span>);
+    <span class="kw">YAZDIR</span>(<span class="st">"CMS: https://mustafa-soylu-full-stack-developer.github.io/syl-cms/"</span>);
+<span class="kw">BITIR</span> <span class="kw">DEGILSE</span> <span class="kw">BASLA</span>
+    <span class="kw">YAZDIR</span>(<span class="st">"Yetki reddedildi."</span>);
+<span class="kw">BITIR</span></pre>
+    </div>
+
+    <h3>4. .bezeme (SYL CSS) Dönüşümü</h3>
+    <div class="code-block">
+      <div class="cb-bar"><span>stil.bezeme — Türkçe CSS → Gerçek CSS</span><button class="cb-copy" onclick="copyCode('cb4')">⧉ Kopyala</button></div>
+      <pre class="cb-code" id="cb4"><span class="cm">/* Türkçe .bezeme dosyası */</span>
+.baslik {
+    <span class="kw">yazi-boyutu</span>: <span class="nm">2rem</span>;
+    <span class="kw">yazi-rengi</span>: <span class="nm">#00d4ff</span>;
+    <span class="kw">yazi-kalinligi</span>: <span class="nm">bold</span>;
+    <span class="kw">hizala</span>: <span class="nm">center</span>;
+    <span class="kw">canlandir</span>: <span class="nm">kaydır 1s ease</span>;
+}
+
+<span class="cm">/* Motor compile_bezeme() ile İngilizce CSS'e dönüştürür: */</span>
+.baslik {
+    font-size: 2rem;
+    color: #00d4ff;
+    font-weight: bold;
+    text-align: center;
+    animation: kaydir 1s ease;
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- GELİŞİM TİMELİNE -->
+<section id="gelisim" style="background:var(--bg2)">
+  <div class="container">
+    <h2>📅 Motor Gelişim Tarihi</h2>
+    <p>2008'den 2024'e SYL motorunun sürüm geçmişi:</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-ver">2008</span>
+        <div class="tl-text"><strong>İlk fikir.</strong> Mustafa SOYLU'nun not defterlerine düşen Türkçe programlama dili fikri. Orhun Kitabeleri'nden ilham.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-ver">v1.0</span>
+        <div class="tl-text"><strong>Temel çekirdek.</strong> <code>TANIMLA</code>, <code>YAZDIR</code>, <code>EGER</code> komutları. Basit ifade değerlendirici.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-ver">v2.0</span>
+        <div class="tl-text"><strong>Çift dilli motor.</strong> Türkçe ve İngilizce komutlar aynı programda karışık kullanılabilir hale geldi. <code>TANIMLA</code> = <code>LET</code>.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-ver">v2.5</span>
+        <div class="tl-text"><strong>Ekosistem.</strong> <code>SylAmbar</code> (veritabanı), <code>SylSir</code> (şifreleme), <code>SylDamga</code> (QR), <code>SylOz</code> (hash) modülleri eklendi.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-ver">v2.655</span>
+        <div class="tl-text"><strong>Günümüz.</strong> Python 3.11-3.14 CI geçiyor. <code>SylGor</code> render motoru. <code>SYL CMS</code> sahada kullanım örneği. <code>.bezeme</code> CSS sistemi.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-ver">→</span>
+        <div class="tl-text"><strong>Yol haritası.</strong> WebAssembly (.wasm) hedef, <code>sylkapi</code> API katmanı, <code>syldns</code> ağ çözümleyici, <code>sylgor</code> render genişletme.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTOR ÖZELLİKLERİ -->
+<section id="ozellikler">
+  <div class="container">
+    <h2>⚡ Motor Özellikleri</h2>
+    <div class="feat-grid">
+      <div class="feat"><div class="fi">🌐</div><h3>İki Dilli Çekirdek</h3><p>TANIMLA/LET, YAZDIR/PRINT — aynı anda çalışır. Türkçe öğrenen için doğal geçiş.</p></div>
+      <div class="feat"><div class="fi">📦</div><h3>Sıfır Bağımlılık</h3><p>Saf Python standart kütüphanesi. <code>pip install</code> gerekmez. Her Python 3.11+ ortamında çalışır.</p></div>
+      <div class="feat"><div class="fi">🛡</div><h3>Güvenli Sandbox</h3><p>MAX_LOOP_ITEMS, MAX_CALL_DEPTH, MAX_SOURCE_BYTES limitleri. Zararlı kod çalıştırılamaz.</p></div>
+      <div class="feat"><div class="fi">🗄</div><h3>SylAmbar Dahil</h3><p>Sunucusuz JSON veritabanı. Atomik yazma, thread-safe, AES-256-GCM şifreleme kancaları.</p></div>
+      <div class="feat"><div class="fi">🎨</div><h3>.bezeme CSS Sistemi</h3><p>Türkçe CSS komutları. <code>yazi-rengi: #fff</code> → <code>color: #fff</code>. <code>compile_bezeme()</code> ile dönüşüm.</p></div>
+      <div class="feat"><div class="fi">🌍</div><h3>Web Sunucu Dahil</h3><p><code>SylWebSunucusu</code> sınıfı. ThreadingHTTPServer tabanlı. SYL dosyalarını doğrudan HTTP ile sunar.</p></div>
+      <div class="feat"><div class="fi">🧪</div><h3>236+ Test</h3><p>Python 3.11-3.14 matrisinde CI geçiyor. <code>test_syl_motor.py</code> + <code>test_additional.py</code>.</p></div>
+      <div class="feat"><div class="fi">🔓</div><h3>MIT Lisansı</h3><p>Tamamen açık kaynak. Değiştirin, dağıtın, ticari kullanın. 2008'den beri ücretsiz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KURULUM -->
+<section id="kurulum" style="background:var(--bg2)">
+  <div class="container">
+    <h2>⚡ Hızlı Kurulum</h2>
+    <div class="code-block">
+      <div class="cb-bar"><span>Terminal</span><button class="cb-copy" onclick="copyCode('cb-install')">⧉ Kopyala</button></div>
+      <pre class="cb-code" id="cb-install"># 1. Klonla
+git clone https://github.com/mustafa-soylu-full-stack-developer/syl.git
+cd syl
+
+# 2. Bağımlılıklar (sadece QR için)
+pip install -r requirements.txt
+
+# 3. İlk SYL programı
+python syl_motor.py ornekler/merhaba.syl
+
+# 4. SYL CMS (Sunucusuz CMS)
+git clone https://github.com/mustafa-soylu-full-stack-developer/syl-cms.git
+cd syl-cms
+python -m http.server 8080
+# http://localhost:8080 → admin / syl2024
+
+# 5. Testler
+python -m unittest discover -s tests -v</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="cekirdek.html">Çekirdek</a>
+      <a href="demo.html">Demo</a>
+      <a href="ornekler.html">Örnekler</a>
+      <a href="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/" target="_blank" rel="noopener">SYL CMS</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/syl" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>
+      <div class="foot-note">Mustafa SOYLU · MIT Lisansı · Reklam yok · Veri toplanmaz</div>
+      <div class="foot-syl">Bu sayfa SYL ekosistemi ile geliştirilmiştir. / Built with SYL ecosystem.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== PIPELINE ANİMASYON ===== */
+var pSteps=[
+  {id:'ps0',io:'pi0',fn:async()=>'"TANIMLA mesaj <- \\"Merhaba\\"; YAZDIR(mesaj);"',desc:'Kaynak kod hazırlandı'},
+  {id:'ps1',io:'pi1',fn:async()=>'[LET][IDENT:mesaj][ASSIGN][STR:"Merhaba"][SEMI][PRINT][LPAREN][IDENT:mesaj][RPAREN]',desc:'Lexer: 9 token üretildi'},
+  {id:'ps2',io:'pi2',fn:async()=>'Program→[LetStmt(mesaj,"Merhaba"), PrintStmt(Var(mesaj))]',desc:'Parser: AST ağacı oluşturuldu'},
+  {id:'ps3',io:'pi3',fn:async()=>'{} → {mesaj: "Merhaba"}',desc:'Ortam: mesaj değişkeni atandı'},
+  {id:'ps4',io:'pi4',fn:async()=>'Var(mesaj) → "Merhaba" → PRINT("Merhaba")',desc:'Eval: ifade değerlendirildi'},
+  {id:'ps5',io:'pi5',fn:async()=>'"Merhaba\\n"',desc:'Çıktı: stdout\'a yazıldı'},
+];
+var pIdx=0, pPlaying=false;
+function setPS(msg){document.getElementById('pipeline-status').textContent=msg;}
+async function nextPipelineStep(){
+  if(pIdx>=pSteps.length){setPS('✓ Tamamlandı! Sıfırla → tekrar izle.');return;}
+  var s=pSteps[pIdx];
+  var el=document.getElementById(s.id);
+  var io=document.getElementById(s.io);
+  if(el){el.classList.add('active');}
+  setPS('⚙ '+s.desc+'...');
+  try{var r=await s.fn();if(io)io.textContent=r;if(el){el.classList.remove('active');el.classList.add('done');}}
+  catch(e){setPS('✗ '+e.message);}
+  pIdx++;
+  setPS('✓ Adım '+pIdx+'/'+pSteps.length+': '+s.desc);
+}
+async function playPipeline(){
+  if(pPlaying)return;pPlaying=true;
+  for(;pIdx<pSteps.length;){await nextPipelineStep();await new Promise(r=>setTimeout(r,900));}
+  pPlaying=false;
+}
+function resetPipeline(){
+  pIdx=0;pPlaying=false;
+  pSteps.forEach(function(s){var e=document.getElementById(s.id),i=document.getElementById(s.io);if(e){e.classList.remove('active','done');}if(i)i.textContent=s.id.replace('ps','')===0?'Ham .syl kodu':'-';});
+  document.getElementById('pi0').textContent='Ham .syl kodu';
+  document.getElementById('pi1').textContent='Tokenlar';
+  document.getElementById('pi2').textContent='AST Düğümü';
+  document.getElementById('pi3').textContent='Değişken tablosu';
+  document.getElementById('pi4').textContent='İfade değerlendirme';
+  document.getElementById('pi5').textContent='stdout / HTTP';
+  setPS('▶ "Otomatik Oynat" veya "Adım Adım" butonuna basın.');
+}
+
+/* SylAmbar pipeline */
+var aSteps=[
+  {id:'ap0',io:'ai0',fn:async()=>'ambar.insert("tablo", {"kullanici": "Mustafa"})',desc:'SYL kodu çalıştı'},
+  {id:'ap1',io:'ai1',fn:async()=>'{"_id":"1f2a","kullanici":"Mustafa","_zaman":"2024-12-..."}',desc:'SylAmbar: JSON belge oluşturuldu'},
+  {id:'ap2',io:'ai2',fn:async()=>{var n=crypto.getRandomValues(new Uint8Array(6));return 'AES-GCM nonce: '+Array.from(n).map(x=>x.toString(16).padStart(2,'0')).join('')+'...';},'desc':'SylSir v2: AES-256-GCM şifrelendi'},
+  {id:'ap3',io:'ai3',fn:async()=>'kullanicilar.ambar (atomik yazma OK)',desc:'Dosyaya kaydedildi'},
+  {id:'ap4',io:'ai4',fn:async()=>'SYL CMS admin paneli veritabanı güncellendi',desc:'SYL CMS: admin panele yansıdı'},
+];
+var aIdx=0, aPlaying=false;
+function setAS(msg){document.getElementById('ambar-status').textContent=msg;}
+async function playAmbar(){
+  if(aPlaying)return;aPlaying=true;
+  for(;aIdx<aSteps.length;){
+    var s=aSteps[aIdx];
+    var el=document.getElementById(s.id),io=document.getElementById(s.io);
+    if(el)el.classList.add('active');
+    setAS('⚙ '+s.desc+'...');
+    var r=await s.fn();if(io)io.textContent=r;
+    if(el){el.classList.remove('active');el.classList.add('done');}
+    setAS('✓ '+s.desc);
+    aIdx++;
+    await new Promise(r2=>setTimeout(r2,850));
+  }
+  aPlaying=false;
+  setAS('✓ Zincir tamamlandı: SYL → SylAmbar → SylSir v2 → SYL CMS');
+}
+function resetAmbar(){
+  aIdx=0;aPlaying=false;
+  aSteps.forEach(function(s){var e=document.getElementById(s.id);if(e){e.classList.remove('active','done');}});
+  document.getElementById('ai0').textContent='ambar.insert()';
+  document.getElementById('ai1').textContent='JSON Belge';
+  document.getElementById('ai2').textContent='AES-256-GCM';
+  document.getElementById('ai3').textContent='.ambar dosyası';
+  document.getElementById('ai4').textContent='Admin paneli';
+  setAS('SYL → SylAmbar → SylSir → SYL CMS zincirini animasyonla izleyin.');
+}
+
+/* ===== SYL INTERPRETER (tarayıcı versiyonu) ===== */
+var KW={TANIMLA:'let',LET:'let',YAZDIR:'print',PRINT:'print',EGER:'if',IF:'if',DEGILSE:'else',ELSE:'else',DONGU:'for',FOR:'for',ICIN:'in',IN:'in',BASLA:'begin',BEGIN:'begin',BITIR:'end',END:'end',FONKSIYON:'func',FUNC:'func',FUNCTION:'func',GERI_DON:'ret',RETURN:'ret',GERIDON:'ret'};
+function lex(src){
+  var t=[],i=0,n=src.length;
+  while(i<n){
+    var c=src[i];
+    if(c===' '||c==='\t'||c==='\n'||c==='\r'){i++;continue;}
+    if(c==='#'){while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='<'&&src[i+1]==='-'){t.push({t:'ASSIGN'});i+=2;continue;}
+    if(/[A-Za-z_\u00C0-\u024F]/.test(c)){var j=i;while(j<n&&/[A-Za-z0-9_\u00C0-\u024F]/.test(src[j]))j++;var w=src.slice(i,j);t.push({t:KW[w]||'ident',v:w});i=j;continue;}
+    if(/[0-9]/.test(c)){var j2=i;while(j2<n&&/[0-9.]/.test(src[j2]))j2++;t.push({t:'num',v:parseFloat(src.slice(i,j2))});i=j2;continue;}
+    if(c==='"'){var j3=i+1,s='';while(j3<n&&src[j3]!=='"'){if(src[j3]==='\\')s+=src[j3+1],j3+=2;else s+=src[j3++];}t.push({t:'str',v:s});i=j3+1;continue;}
+    var two=src.substr(i,2);
+    if(['<=','>=','==','!='].includes(two)){t.push({t:'op',v:two});i+=2;continue;}
+    if('+-*/%<>(){}[],;'.indexOf(c)>=0){t.push({t:'op',v:c});i++;continue;}
+    i++;
+  }
+  t.push({t:'eof'});return t;
+}
+function Parser(t){this.t=t;this.p=0;}
+Parser.prototype.peek=function(){return this.t[this.p];};
+Parser.prototype.next=function(){return this.t[this.p++];};
+Parser.prototype.expect=function(tp,v){var tk=this.next();if(tk.t!==tp||(v!==undefined&&tk.v!==v))throw new SyntaxError('Beklenen: '+(v||tp)+', gelen: '+(tk.v||tk.t));return tk;};
+Parser.prototype.prog=function(){var s=[];while(this.peek().t!=='eof'){if(this.peek().v===';'||this.peek().t==='semi'){this.next();continue;}s.push(this.stmt());}return s;};
+Parser.prototype.block=function(){this.expect('begin');var s=[];while(this.peek().t!=='end'){if(this.peek().t==='eof')throw new SyntaxError('END/BITIR eksik');if(this.peek().v===';'){this.next();continue;}s.push(this.stmt());}this.expect('end');return s;};
+Parser.prototype.stmt=function(){var tk=this.peek();
+  if(tk.t==='ident'){var nx=this.t[this.p+1];if(nx&&nx.t==='ASSIGN'){var n=this.next().v;this.next();return{k:'let',n:n,e:this.expr()};}}
+  if(tk.t==='let'){this.next();var n2=this.expect('ident').v;this.expect('ASSIGN');return{k:'let',n:n2,e:this.expr()};}
+  if(tk.t==='print'){this.next();this.expect('op','(');var a=this.expr();this.expect('op',')');return{k:'print',e:a};}
+  if(tk.t==='if'){this.next();var cond=this.expr();var th=this.block();var el=null;if(this.peek().t==='else'){this.next();el=this.block();}return{k:'if',cond,then:th,els:el};}
+  if(tk.t==='for'){this.next();var vn=this.expect('ident').v;this.expect('in');var fn=this.expect('ident').v;if(fn!=='range')throw new SyntaxError('range() gerekli');this.expect('op','(');var a2=this.expr();this.expect('op',',');var b2=this.expr();this.expect('op',')');return{k:'for',v:vn,a:a2,b:b2,body:this.block()};}
+  if(tk.t==='func'){this.next();var fn2=this.expect('ident').v;this.expect('op','(');var ps=[];if(this.peek().t!=='op'||this.peek().v!==')'){ps.push(this.expect('ident').v);while(this.peek().t==='op'&&this.peek().v===','){this.next();ps.push(this.expect('ident').v);}}this.expect('op',')');return{k:'func',n:fn2,ps,body:this.block()};}
+  if(tk.t==='ret'){this.next();return{k:'ret',e:this.expr()};}
+  return{k:'expr',e:this.expr()};
+};
+Parser.prototype.expr=function(){return this.cmp();};
+Parser.prototype.cmp=function(){var l=this.add();var tk=this.peek();if(tk.t==='op'&&['>','<','>=','<=','==','!='].includes(tk.v)){this.next();return{k:'bin',op:tk.v,l,r:this.add()};}return l;};
+Parser.prototype.add=function(){var l=this.mul();while(this.peek().t==='op'&&['+','-'].includes(this.peek().v)){var op=this.next().v;l={k:'bin',op,l,r:this.mul()};}return l;};
+Parser.prototype.mul=function(){var l=this.unary();while(this.peek().t==='op'&&['*','/','%'].includes(this.peek().v)){var op=this.next().v;l={k:'bin',op,l,r:this.unary()};}return l;};
+Parser.prototype.unary=function(){if(this.peek().t==='op'&&this.peek().v==='-'){this.next();return{k:'neg',e:this.unary()};}return this.prim();};
+Parser.prototype.prim=function(){var tk=this.next();
+  if(tk.t==='num')return{k:'num',v:tk.v};
+  if(tk.t==='str')return{k:'str',v:tk.v};
+  if(tk.t==='ident'){if(this.peek().t==='op'&&this.peek().v==='('){this.next();var args=[];if(this.peek().t!=='op'||this.peek().v!==')'){args.push(this.expr());while(this.peek().t==='op'&&this.peek().v===','){this.next();args.push(this.expr());}}this.expect('op',')');return{k:'call',n:tk.v,args};}return{k:'var',n:tk.v};}
+  if(tk.t==='op'&&tk.v==='('){var e=this.expr();this.expect('op',')');return e;}
+  throw new SyntaxError('İfade bekleniyor: '+(tk.v||tk.t));
+};
+function Env(p){this.v={};this.par=p;}
+Env.prototype.get=function(n){if(n in this.v)return this.v[n];if(this.par)return this.par.get(n);throw new Error('Tanımsız: "'+n+'"');};
+Env.prototype.set=function(n,v){this.v[n]=v;};
+function Ret(v){this.v=v;}
+function fmt(v){if(typeof v==='number')return Number.isInteger(v)?String(v):String(v);return String(v);}
+function ev(node,env,out){
+  switch(node.k){
+    case 'num':return node.v;case 'str':return node.v;case 'var':return env.get(node.n);
+    case 'neg':return -ev(node.e,env,out);
+    case 'bin':{var a=ev(node.l,env,out),b=ev(node.r,env,out);
+      if(node.op==='+')return(typeof a==='string'||typeof b==='string')?String(a)+String(b):a+b;
+      if(node.op==='-')return a-b;if(node.op==='*')return a*b;
+      if(node.op==='/'){if(b===0)throw new Error('Sıfıra bölme');return a/b;}
+      if(node.op==='%')return a%b;
+      if(node.op==='>') return a>b?1:0;if(node.op==='<')return a<b?1:0;
+      if(node.op==='>=')return a>=b?1:0;if(node.op==='<=')return a<=b?1:0;
+      if(node.op==='==')return a==b?1:0;if(node.op==='!=')return a!=b?1:0;}
+    case 'let':env.set(node.n,ev(node.e,env,out));return null;
+    case 'print':out.push(fmt(ev(node.e,env,out)));return null;
+    case 'if':if(ev(node.cond,env,out)){for(var i=0;i<node.then.length;i++)ev(node.then[i],env,out);}else if(node.els){for(var j=0;j<node.els.length;j++)ev(node.els[j],env,out);}return null;
+    case 'for':{var a2=ev(node.a,env,out),b2=ev(node.b,env,out);for(var x=a2;x<b2;x++){env.set(node.v,x);for(var ii=0;ii<node.body.length;ii++)ev(node.body[ii],env,out);}return null;}
+    case 'func':env.set(node.n,node);return null;
+    case 'ret':throw new Ret(ev(node.e,env,out));
+    case 'expr':return ev(node.e,env,out);
+    case 'call':{var fn=env.get(node.n);if(!fn||fn.k!=='func')throw new Error('Fonksiyon değil: "'+node.n+'"');var ne=new Env(env);for(var pi=0;pi<node.args.length;pi++)ne.set(fn.ps[pi],ev(node.args[pi],env,out));try{for(var si=0;si<fn.body.length;si++)ev(fn.body[si],ne,out);}catch(r){if(r instanceof Ret)return r.v;throw r;}return null;}
+  }
+  throw new Error('Bilinmeyen: '+node.k);
+}
+function runSYL(){
+  var src=document.getElementById('sylsrc').value;
+  var out=[],el=document.getElementById('sylout');
+  el.className='';
+  try{
+    var ast=new Parser(lex(src)).prog();
+    var env=new Env(null);
+    for(var i=0;i<ast.length;i++)ev(ast[i],env,out);
+    el.textContent=out.length?out.join('\n'):'(çıktı yok — YAZDIR/PRINT kullanın)';
+  }catch(e){
+    el.className='err';
+    el.textContent=(e instanceof SyntaxError?'SÖZDİZİMİ HATASI — ':'HATA — ')+e.message;
+  }
+}
+document.getElementById('sylsrc').addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runSYL();}});
+
+/* Örnekler */
+var EXPS={
+  1:'TANIMLA mesaj <- "Merhaba, Dunya!";\nYAZDIR(mesaj);\nYAZDIR("SYL v2.655 - Motor hazir!");',
+  2:'LET toplam <- 0;\nFOR i IN range(1, 11) BEGIN\n    toplam <- toplam + i;\nEND\nPRINT("1-10 toplami: " + toplam);',
+  3:'FONKSIYON faktoriyel(n) BASLA\n    EGER n <= 1 BASLA\n        GERI_DON 1;\n    BITIR\n    GERI_DON n * faktoriyel(n - 1);\nBITIR\nYAZDIR(faktoriyel(5));\nYAZDIR(faktoriyel(10));',
+  4:'TANIMLA x <- 42;\nEGER x > 100 BASLA\n    YAZDIR("Buyuk sayi");\nBITIR DEGILSE BASLA\n    EGER x > 10 BASLA\n        YAZDIR("Orta sayi: " + x);\n    BITIR DEGILSE BASLA\n        YAZDIR("Kucuk sayi");\n    BITIR\nBITIR',
+  5:'# Ayni program TR+EN karisik\nTANIMLА ad <- "Mustafa";\nLET soyad <- "SOYLU";\nYAZDIR("Merhaba " + ad + " " + soyad);\nPRINT("SYL: Bilingual since 2008");\n\nLET say <- 0;\nDONGU i ICIN range(1, 4) BASLA\n    say <- say + i;\n    PRINT("i=" + i + " toplam=" + say);\nBITIR',
+  6:'# SYL CMS icin ornek veri akisi\nTANIMLА kullanici <- "admin";\nTANIMLА rol      <- "super_admin";\nTANIMLА cms_url  <- "mustafa-soylu-full-stack-developer.github.io/syl-cms/";\n\nEGER rol == "super_admin" BASLA\n    YAZDIR("Hosgeldiniz, " + kullanici + "!");\n    YAZDIR("Rol: " + rol);\n    YAZDIR("CMS: " + cms_url);\n    YAZDIR("SylAmbar veritabani aktif");\n    YAZDIR("SylSir v2 sifreleme aktif");\nBITIR DEGILSE BASLA\n    YAZDIR("Yetki reddedildi.");\nBITIR'
+};
+document.querySelectorAll('.ex-chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.ex-chip').forEach(function(x){x.classList.remove('on');});c.classList.add('on');document.getElementById('sylsrc').value=EXPS[c.getAttribute('data-ex')];runSYL();});});
+document.getElementById('sylsrc').value=EXPS[1];
+runSYL();
+
+/* Kod kopyalama */
+function copyCode(id){var el=document.getElementById(id);if(!el)return;navigator.clipboard.writeText(el.innerText||el.textContent).then(function(){}).catch(function(){});}
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
