@@ -95,3 +95,52 @@ Internetsiz calisir · Reklam yok · Veri toplanmaz · MIT lisansi
 ---
 
 <sub>Mustafa SOYLU tarafindan insanlik adina ucretsiz gelistirilmistir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
+
+
+---
+
+## SYL Motor Mimarisi
+
+> Tam mimari dökümü: https://mustafa-soylu-full-stack-developer.github.io/syl/cekirdek.html
+
+### Pipeline
+
+```
+Kaynak Kod (.syl)
+    ↓ Lexer (Tokenizer)
+    ↓   TANIMLA → LET · YAZDIR → PRINT (Türkçe/İngilizce eşleştirme)
+    ↓ Parser
+    ↓   Token listesi → AST (Abstract Syntax Tree) ağacı
+    ↓ Evaluator (Interpreter)
+    ↓   AST → çalıştırma → çıktı
+    ↓ Çıktı
+        stdout / HTTP (SylWebSunucusu) / SylAmbar veritabanı
+```
+
+### Güvenlik Sabitleri
+
+```python
+MAX_SOURCE_BYTES  = 64 * 1024    # Kaynak: maks 64 KB
+MAX_OUTPUT_BYTES  = 64 * 1024    # Çıktı: maks 64 KB
+MAX_LOOP_ITEMS    = 10_000       # Döngü: maks 10.000 iterasyon
+MAX_CALL_DEPTH    = 100          # Özyineleme: maks 100 derinlik
+MAX_FILE_BYTES    = 2 * 1024 * 1024  # Dosya: maks 2 MB
+```
+
+### .bezeme CSS Sistemi
+
+```
+yazi-rengi → color · yazi-boyutu → font-size · arkaplan → background
+kose-yuvarla → border-radius · golge → box-shadow · canlandir → animation
+```
+
+### Sahada Kullanım — SYL CMS
+
+SYL çekirdeği teoride kalmıyor. [SYL CMS](https://mustafa-soylu-full-stack-developer.github.io/syl-cms/),
+motorun gerçek sahada kullanım örneğidir:
+- **SylAmbar** → veri depolama
+- **SylSir v2** → AES-256-GCM oturum şifreleme
+- **SylOz** → SHA-256 bütünlük kontrolü
+- **SylGor** → .syl → HTML5 render
+
+Demo: https://mustafa-soylu-full-stack-developer.github.io/syl-cms/ — Giriş: `admin` / `syl2024`
