@@ -1,0 +1,54 @@
+# -*- coding: syl -*-
+# cekirdek.syl — SYL Ana Çekirdeği Sayfası Kaynağı
+# Bu .syl dosyası SylGor tarafından cekirdek.html'e dönüştürülür.
+# Versiyon: 2.65 — Mustafa SOYLU
+
+SITE_ADI SYL Motor Mimarisi
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl
+DILLER tr, en
+
+BASLIK "SYL Ana Çekirdeği — Lexer, Parser, AST, Evaluator"
+
+LANG_BASLA tr
+METIN "2008'den bu yana geliştirilen SYL motorunun tam mimari dökümü."
+METIN "Türkçe ve İngilizce komutları aynı anda anlayan saf Python çekirdek."
+METIN "Sıfır harici bağımlılık. 74 KB. MIT lisansı."
+LANG_BITIS
+
+LANG_BASLA en
+METIN "Full architectural breakdown of the SYL engine developed since 2008."
+METIN "Pure Python core understanding both Turkish and English commands simultaneously."
+METIN "Zero external dependencies. 74 KB. MIT license."
+LANG_BITIS
+
+BOLUM Motor Pipeline
+
+TABLO Adım | Girdi | Çıktı | Kaynak
+SATIR 1. Lexer | Ham .syl kodu | Token listesi | engine.py ~120
+SATIR 2. Parser | Token listesi | AST ağacı | engine.py ~240
+SATIR 3. Evaluator | AST ağacı | Çıktı/değer | engine.py ~450
+SATIR 4. SylAmbar | insert() çağrısı | .ambar dosyası | ambar.py
+SATIR 5. SylSir v2 | Veri | AES-256-GCM | sylsir_v2.py
+SATIR 6. SYL CMS | Tüm zincir | Admin paneli | syl-cms
+
+BOLUM Desteklenen Komutlar
+
+TABLO Türkçe | İngilizce | Açıklama
+SATIR TANIMLA | LET | Değişken tanımlama
+SATIR YAZDIR | PRINT | Çıktı alma
+SATIR EGER...BASLA...BITIR | IF...BEGIN...END | Koşul
+SATIR DEGILSE | ELSE | Else dalı
+SATIR DONGU...ICIN | FOR...IN | Döngü
+SATIR FONKSIYON | FUNC | Fonksiyon tanımı
+SATIR GERI_DON | RETURN | Değer dönüşü
+
+BOLUM SYL CMS — Sahada Kullanım
+
+METIN "SYL çekirdeği teoride kalmıyor."
+METIN "SYL CMS: sunucu olmadan 25+ ücretsiz platformda tam admin paneli."
+METIN "Demo: https://mustafa-soylu-full-stack-developer.github.io/syl-cms/ — Giriş: admin / syl2024"
+
+DUGME "CMS Demo" | https://mustafa-soylu-full-stack-developer.github.io/syl-cms/ | primary
+DUGME "GitHub" | https://github.com/mustafa-soylu-full-stack-developer/syl | ghost
+
+FOOTER
