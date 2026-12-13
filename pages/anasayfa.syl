@@ -6,6 +6,7 @@ REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl
 DEG SURUMU = 2.655
 DEG BASLANGIC = 2008
 
+NAV_ITEM Çekirdek | cekirdek.html
 NAV_ITEM Playground | #playground
 NAV_ITEM Özellikler | #ozellikler
 NAV_ITEM Hakkında | #hakkinda
