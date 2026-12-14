@@ -180,6 +180,47 @@ PRINT(t);</pre>
   </div>
 </main>
 
+
+<div class="section" id="syl-dosya-akisi" style="background:var(--bg2);border:1px solid rgba(0,212,255,.2);border-radius:16px;padding:28px;margin:28px 0">
+  <h3 style="color:var(--acc);margin-bottom:14px">📂 .syl Dosya Akışı — Nasıl Çalışır?</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px">
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:16px">
+      <div style="font-size:1.3rem;margin-bottom:8px">1️⃣</div>
+      <h4 style="font-size:.91rem;margin-bottom:6px">.syl Dosyası Yaz</h4>
+      <p style="font-size:.82rem;color:var(--muted)"><code>pages/anasayfa.syl</code> — Türkçe görsel komutlarla sayfa kaynağı</p>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:16px">
+      <div style="font-size:1.3rem;margin-bottom:8px">2️⃣</div>
+      <h4 style="font-size:.91rem;margin-bottom:6px">SylGor ile Derle</h4>
+      <p style="font-size:.82rem;color:var(--muted)"><code>python sylgor_build.py</code> — .syl → HTML5 dönüşümü</p>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:16px">
+      <div style="font-size:1.3rem;margin-bottom:8px">3️⃣</div>
+      <h4 style="font-size:.91rem;margin-bottom:6px">GitHub'a Push Et</h4>
+      <p style="font-size:.82rem;color:var(--muted)"><code>git push</code> → Actions otomatik deploy</p>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:16px">
+      <div style="font-size:1.3rem;margin-bottom:8px">4️⃣</div>
+      <h4 style="font-size:.91rem;margin-bottom:6px">Canlıya Al</h4>
+      <p style="font-size:.82rem;color:var(--muted)">GitHub Pages otomatik yayınlar — ücretsiz</p>
+    </div>
+  </div>
+  <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;font-family:monospace;font-size:.82rem;color:#22c55e">
+# Depoyu klonla<br>
+git clone https://github.com/mustafa-soylu-full-stack-developer/syl.git &amp;&amp; cd syl<br><br>
+# .syl sayfası düzenle<br>
+# nano pages/anasayfa.syl<br><br>
+# SylGor ile derle (tüm siteler)<br>
+python sylgor_build.py<br><br>
+# Veya sadece demo.html'de test et<br>
+# https://mustafa-soylu-full-stack-developer.github.io/sylgor/demo.html
+  </div>
+  <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:16px">
+    <a href="https://mustafa-soylu-full-stack-developer.github.io/sylgor/demo.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000;text-decoration:none;font-weight:600;font-size:.88rem">🎨 SylGor Playground</a>
+    <a href="cekirdek.html" style="display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);text-decoration:none;font-weight:600;font-size:.88rem">⚙️ Motor Mimarisi</a>
+    <a href="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;text-decoration:none;font-weight:600;font-size:.88rem">🗂 SYL CMS Demo</a>
+  </div>
+</div>
 <footer>
   <div class="foot-inner">
     <div class="foot-links">
