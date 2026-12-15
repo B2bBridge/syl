@@ -1,4 +1,4 @@
 # Merhaba Dunya ornegi
-TANIMLА mesaj <- "Merhaba, Dunya!";
+TANIMLA mesaj <- "Merhaba, Dunya!";
 YAZDIR(mesaj);
 YAZDIR("SYL v2.655");
